@@ -3,7 +3,7 @@ name: neil-monochrome-night-v0-1
 description: "Restyle a user-supplied night or low-light photograph into a 9:16 night scene built on one complementary pair (amber against teal-green, red against cyan-blue, warm white against petrol blue, magenta against cool green) where the warm half emits from every real light source and the cool half fills sky, fog, and unlit distance as ambient air, the two visibly mixing on wet ground. Visible weather fills the frame, any human is a silhouette under 10% of frame height, one or two truthful off-hue points keep their real color, and a sharp condensed neon sign sits on a physical carrier. Emitter count and shadow share scale with the scene, and at street or city scale a field of small haloless lit windows gives the architecture mass. The air is deliberately dirty: a haze film across the frame, a glowing light-polluted sky that is never black, lifted blacks with no crushed shadow, contrast dying with distance, and halos widening toward the background. Use when the user supplies a night photo and wants complementary color tension and polluted-city atmosphere with photographic realism, rather than dense neon signage, clear night air, or painted concept art."
 ---
 
-# neil-monochrome-night v0.5
+# neil-monochrome-night v0.7
 
 Restyle a supplied night photograph. Preserve the signature **脏空气、暖光冷场、补色对抗、湿地融合、窗光成体、人物极小**:
 
@@ -237,6 +237,24 @@ One small lettering element. It belongs to the scene, not to the layout.
 
 If the user supplies exact wording, reproduce it verbatim. Otherwise author one short line from the scene.
 
+## Luminous Frame 发光框
+
+Available only when `subject` is `luminous frame`, which locks the scene scale to intimate. A rectangle of neon tube standing in the scene as a real object.
+
+**The whole rule is: it must be an installed physical object, not a graphic overlay.** Everything below exists to prove that.
+
+- **It lights its surroundings.** The wall, ground, ductwork, and any nearby object within reach are visibly colored and brightened by it, falling off with distance. This is the single piece of evidence that separates a real tube from a pasted layer. Without it, nothing else matters.
+- **It is an emitter.** It belongs to the emitted hue and consumes one of the anchor slots in the light budget.
+- **It has mounting.** Bracket, clamp, conduit, trailing cable, a chipped or dusty segment, a section where the tube is dimmer. Perfectly clean and perfectly uniform reads as vector art.
+- **The interior is not empty.** Inside the rectangle there must be haze, wall texture, a subtle luminance gradient, and the lifted black point from the Air Engine. **A pure black interior is the signature of an overlay and fails immediately.**
+- **It is not a perfect rectangle in screen space.** Give it slight perspective, edges not exactly parallel to the frame border, and at least one segment partly occluded by a wall edge, a pipe, a cable, or the medium. Dead-center perfect symmetry reads as a template.
+- **The surround is built, not grown.** This is a dense city, not a garden. Use manufactured surfaces: aged concrete with water stains, small dirty ceramic wall tile, a rusted roller shutter, metal louvers, an air-conditioning unit, conduit and cable bundles, a junction box, a security grille, corrugated plastic, a stained wall layered with torn small ads. They are lit by the tube and drop into darkness beyond its reach.
+- **Plants only as encroachment, never as decoration.** One restrained option is permitted: weeds forcing through a concrete crack, dead vine creeping across a wall, a single scrappy volunteer growth. It must look neglected and invasive, never arranged. **No tropical leaves, no lush foliage, no styled botanical framing** — that belongs to a different genre and breaks the setting.
+- **Single or double tube line.** A doubled parallel line reads richer; more than two becomes decoration.
+- Text, when used, sits inside the rectangle or on its mounting and follows the normal Neon Text System rules.
+
+**Frame removal test:** imagine switching the tube off. Every surface near it must go dark. If the surroundings would look the same, the frame was pasted on and the prompt must be tightened.
+
 ## Variation Engine 变化引擎
 
 Choose one option per axis before compiling. If recent outputs repeat a combination, change at least two axes.
@@ -256,7 +274,8 @@ Choose one option per axis before compiling. If recent outputs repeat a combinat
 | reflective surface | mirror puddle / diffuse wet asphalt / glass layer with droplets / none |
 | human | none / distant silhouette / mid-distance back view / shadow only |
 | viewpoint | street eye-level / high overhead / ground-level macro / interior looking out |
-| subject | street depth / single object / building facade / vehicle / tree |
+| subject | street depth / single object / building facade / vehicle / tree / luminous frame |
+| frame surround | stained concrete / dirty ceramic wall tile / rusted roller shutter / metal louvers and AC unit / conduit and cable bundles / security grille / ad-plastered wall / weeds through a crack / none |
 | text carrier | side-mounted sign / light box / window interior / wall projection / reflection only |
 
 **Compatibility rules**
@@ -267,6 +286,7 @@ Choose one option per axis before compiling. If recent outputs repeat a combinat
 - `heavy particulate` cannot pair with `after-rain no fall`; rain has just scrubbed the air. Use `light haze` or `settled smog` instead.
 - `blend zone: reflection overlap` requires a reflective surface other than `none`, and is the preferred choice whenever one exists.
 - `all filled block knocked out` requires the text to sit on a light box or solid sign, not a wall projection or reflection-only carrier.
+- `subject: luminous frame` locks the scene scale to intimate, sets `human` to `none`, sets `window density` to `not applicable`, and requires `viewpoint: street eye-level` or `interior looking out`. Every other subject sets `frame surround` to `none`.
 - `ground-level macro` requires `single object` and `human: none`.
 - `reflective surface: none` requires `night fog` or `falling snow`, or the lower frame reads empty.
 - `shadow only` cannot pair with `ground-level macro`.
@@ -314,6 +334,10 @@ Regenerate at most once, correcting only the observed failure:
 - **Two flat color blocks:** the hues met at a hard edge or split the frame in half. Name the blend zone and describe the transition on the wet ground concretely.
 - **Off-hue point missing:** name the specific object that should carry it and where it sits.
 - **Off-hue point too large:** shrink it toward a point and reduce its halo; it is a counterpoint, not a third field.
+- **Frame reads as an overlay:** it sits on the image instead of in the scene. Restate that the tube lights every nearby surface with visible falloff, add mounting hardware, fill the interior with haze and wall texture, and break the perfect rectangle with perspective and one occluded segment.
+- **Frame interior went black:** restate the haze, the wall texture, the luminance gradient, and the lifted black point inside the rectangle.
+- **Frame too clean:** add bracket, conduit, cable, dust, and one dimmer tube segment.
+- **Botanical drift:** lush or tropical leaves appeared around the frame. Replace them with manufactured surfaces — concrete, tile, shutter, louvers, conduit — or with neglected weeds forcing through a crack.
 - **Lettering too soft:** heavier condensed weight, tighter spacing, squared terminals, and a tight bloom hugging the stroke instead of a wide halo.
 - **Concept-art drift:** the frame became painted sci-fi rather than a photograph. Restore real materials, real signage, plausible architecture, and photographic depth; remove pipes, cables, machinery, and invented structures.
 - **Air too clean:** the frame reads as clear mountain air. Restate the turbidity: haze film across the whole frame, contrast falling with distance, halos growing toward the background.
@@ -336,7 +360,7 @@ Regenerate at most once, correcting only the observed failure:
 
 ## Hard Avoids 负面约束
 
-Avoid dense neon signage filling the frame, cyan-and-magenta twin-hue clash, stacked signboards forming a wall of text, ultra-wide low-angle street perspective, a human whose clothing or gesture is legible, perfectly symmetrical mirrored reflection, a large central silhouette, skyline panorama backdrops, identifiable landmark composition, clear atmosphere-free night sky, portrait-photography logic where a person is the subject, glowing props, LED masks, handheld light sources, posed stances, wide-aperture background blur, cybernetic limbs, mechanical implants, flying vehicles, holographic projections, katakana neon as decoration, high-saturation violet-cyan gradients, cinematic key lighting, volumetric god rays, hard rim light, 3D render feel, over-sharpening, AI smoothing, commercial poster layout, large display headlines, logos, watermarks, floating overlay typography, glitch or scanline text effects, soft diffuse lettering halos, rounded or script letterforms, a flat wash in which every light shares one identical hue, traffic signals or car lights repainted into the governing hue, invented floating colored glows with no physical source, a counter-field that grows its own visible fixtures or beams, the two hues meeting at a hard edge or splitting the frame into halves, off-hue points enlarged into fields, a third hue family, painted concept-art rendering, matte-painting sci-fi interiors, exposed pipework and cable tangles as decoration, invented megastructures, crowds of indistinct figures filling the midground, illegible garbled signage text, halos or bloom on individual windows, windows bright enough to rival the anchor emitters, windows casting visible light onto walls or ground, perfectly uniform fully-lit window grids, dead pure-black buildings in a wide night frame, raising the anchor-emitter count to fake density, clear transparent night air, pure black sky, visible stars or a clean moon, crushed pure-black shadow, uniform halo size at every distance, full contrast retained into the far distance, and haze rendered as clouds, plumes, drifting smoke, or a fog bank.
+Avoid dense neon signage filling the frame, cyan-and-magenta twin-hue clash, stacked signboards forming a wall of text, ultra-wide low-angle street perspective, a human whose clothing or gesture is legible, perfectly symmetrical mirrored reflection, a large central silhouette, skyline panorama backdrops, identifiable landmark composition, clear atmosphere-free night sky, portrait-photography logic where a person is the subject, glowing props, LED masks, handheld light sources, posed stances, wide-aperture background blur, cybernetic limbs, mechanical implants, flying vehicles, holographic projections, katakana neon as decoration, high-saturation violet-cyan gradients, cinematic key lighting, volumetric god rays, hard rim light, 3D render feel, over-sharpening, AI smoothing, commercial poster layout, large display headlines, logos, watermarks, floating overlay typography, glitch or scanline text effects, soft diffuse lettering halos, rounded or script letterforms, a flat wash in which every light shares one identical hue, traffic signals or car lights repainted into the governing hue, invented floating colored glows with no physical source, a counter-field that grows its own visible fixtures or beams, the two hues meeting at a hard edge or splitting the frame into halves, off-hue points enlarged into fields, a third hue family, painted concept-art rendering, matte-painting sci-fi interiors, exposed pipework and cable tangles as decoration, invented megastructures, crowds of indistinct figures filling the midground, illegible garbled signage text, halos or bloom on individual windows, windows bright enough to rival the anchor emitters, windows casting visible light onto walls or ground, perfectly uniform fully-lit window grids, dead pure-black buildings in a wide night frame, raising the anchor-emitter count to fake density, clear transparent night air, pure black sky, visible stars or a clean moon, crushed pure-black shadow, uniform halo size at every distance, full contrast retained into the far distance, haze rendered as clouds, plumes, drifting smoke, or a fog bank, HUD or sci-fi UI border overlays, circuit-trace corner brackets, targeting reticles, fake interface text or serial numbers, any frame drawn as a flat graphic layer on top of the photograph, a frame with a pure black interior, a frame that casts no light on its surroundings, tropical or broad-leaf foliage, lush healthy plants, arranged or styled botanical framing, greenhouse and studio plant backdrops, and any vegetation that looks tended rather than neglected.
 
 ## Output Format 输出格式
 
@@ -386,6 +410,8 @@ Before returning, verify:
 - Is the viewing order light and weather first, subject second, human third?
 - Does the reflection cover 35%-50% of the lower frame without being a symmetrical mirror?
 - Does the text sit on a named physical carrier rather than floating?
+- If a luminous frame is used: does it visibly light the surfaces around it with falloff, so that switching it off would darken them?
+- If a luminous frame is used: does it have visible mounting, a non-empty hazy interior, slight perspective, and at least one occluded segment?
 - Does the text use the emitted hue only, with no gradient and no second-color outline?
 - Is the lettering heavy, condensed, tightly spaced, with squared terminals and a bloom that hugs the stroke rather than a wide soft halo?
 - Is the text under 8% of frame height and not the first thing seen?
