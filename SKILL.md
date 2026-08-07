@@ -3,7 +3,7 @@ name: neil-monochrome-night-v0-1
 description: "Restyle a user-supplied night or low-light photograph into a 9:16 night scene built on one complementary pair (amber against teal-green, red against cyan-blue, warm white against petrol blue, magenta against cool green) where the warm half emits from every real light source and the cool half fills sky, fog, and unlit distance as ambient air, the two visibly mixing on wet ground. Visible weather fills the frame, any human is a silhouette under 10% of frame height, one or two truthful off-hue points keep their real color, and a sharp condensed neon sign sits on a physical carrier. Emitter count and shadow share scale with the scene, and at street or city scale a field of small haloless lit windows gives the architecture mass. The air is deliberately dirty: a haze film across the frame, a glowing light-polluted sky that is never black, lifted blacks with no crushed shadow, contrast dying with distance, and halos widening toward the background. Use when the user supplies a night photo and wants complementary color tension and polluted-city atmosphere with photographic realism, rather than dense neon signage, clear night air, or painted concept art."
 ---
 
-# neil-monochrome-night v0.5
+# neil-monochrome-night v0.6
 
 Restyle a supplied night photograph. Preserve the signature **脏空气、暖光冷场、补色对抗、湿地融合、窗光成体、人物极小**:
 
@@ -75,8 +75,9 @@ Resolve these fields in order. Compile only what becomes pixels.
 8. **Human treatment:** scale reduction, silhouette conversion, or removal.
 9. **Reflection:** surface, extent, and how faithfully it mirrors.
 10. **Neon text:** carrier, lettering form, exact wording, hue, size, placement, and its reflection.
-11. **Scene fidelity:** what geometry must remain recognizable.
-12. **Mood and hard avoids.**
+11. **Micro-text texture:** whether present, block count, placement in the dark field, value, and that it neither emits nor reads.
+12. **Scene fidelity:** what geometry must remain recognizable.
+13. **Mood and hard avoids.**
 
 ## Light Layering Engine 光源分层引擎
 
@@ -225,7 +226,7 @@ Removing the medium must visibly empty the frame. If it would not, the medium is
 
 One small lettering element. It belongs to the scene, not to the layout.
 
-- **Carrier is mandatory.** Choose from the Variation Engine: side-mounted sign, light box, window interior, wall projection, or reflection-only. Floating overlay text is a failure.
+- **Carrier is mandatory.** Choose from the Variation Engine: side-mounted sign, light box, window interior, wall projection, or reflection-only. Floating overlay text is a failure **for this layer**. The separate Micro-Text Texture layer below is the only text permitted to float, and it earns that by being neither lit nor legible.
 - **Hue:** the governing emitted hue. The text is an emitter, so it never takes the counter-field color and never carries a gradient of its own.
 - **Budget:** the text counts as one of the one-to-three light sources.
 - **Form — keep it sharp, not soft.** Heavy condensed uppercase sans-serif, tight letter-spacing, squared terminals, hard-edged strokes. The glow is a **tight high-intensity bloom hugging the stroke**, not a wide soft halo. Optionally cut one word into a solid filled block with the letters knocked out in the dark, set against the rest in outline tube form; the contrast between filled and hollow is what makes it read as deliberate.
@@ -236,6 +237,34 @@ One small lettering element. It belongs to the scene, not to the layout.
 - **Hierarchy:** the text is never the first thing seen. If it leads the eye, reduce its size or brightness.
 
 If the user supplies exact wording, reproduce it verbatim. Otherwise author one short line from the scene.
+
+## Micro-Text Texture 小字纹理
+
+An optional overlay layer of dense, tiny, **deliberately illegible** type sitting in the dark field. It is surface texture, not signage.
+
+**The two text layers are separated by one test: is it lit, and can it be read?**
+
+| | Neon signage | Micro-text texture |
+|---|---|---|
+| lives | in the scene | on the surface |
+| carrier | mandatory physical object | none, it floats |
+| emits light | yes | **never** |
+| legible | yes | **never** |
+
+Rules:
+
+- **Never emits.** No glow, no halo, no bloom, no bleed into the surrounding dark. The moment it glows it has become signage and needs a carrier.
+- **Never legible.** Letterforms resolve as marks, not words. At full size a viewer sees structure and rhythm; nothing can actually be read. Do not attempt correct spelling in any language.
+- **Placement:** only in the dark field — sky, unlit wall, empty foreground. Never across an emitter, a face, the subject, or the reflective surface.
+- **Form:** one block of horizontal monospaced Latin characters and digits laid out like a parameter table, optionally paired with one column of vertical CJK characters. Two blocks maximum.
+- **Value:** slightly above the lifted black point, well below every emitter. It should be easy to miss on first look and obvious on second.
+- **Colour:** the counter-field hue at very low saturation, or neutral grey. It never takes the emitted hue, because that would read as light.
+- **Coverage:** each block occupies 3%-8% of the frame. Together they never exceed 15%.
+- **Edges:** slight softness from the atmospheric haze is correct. Crisp vector-sharp type is wrong; it would read as a screenshot overlay.
+
+**Micro-text removal test:** switching this layer off must change only the texture of the dark field, never the composition, the light, or the eye path. If removing it leaves an obvious hole, it was doing structural work it is not entitled to do.
+
+**Titles are out of scope.** Any large readable headline belongs in an editor, set in a real typeface, composited afterwards. This layer exists precisely because illegibility is acceptable here and unacceptable there.
 
 ## Variation Engine 变化引擎
 
@@ -258,6 +287,7 @@ Choose one option per axis before compiling. If recent outputs repeat a combinat
 | viewpoint | street eye-level / high overhead / ground-level macro / interior looking out |
 | subject | street depth / single object / building facade / vehicle / tree |
 | text carrier | side-mounted sign / light box / window interior / wall projection / reflection only |
+| micro-text | none / one Latin parameter block / Latin block plus one CJK column |
 
 **Compatibility rules**
 
@@ -271,6 +301,7 @@ Choose one option per axis before compiling. If recent outputs repeat a combinat
 - `reflective surface: none` requires `night fog` or `falling snow`, or the lower frame reads empty.
 - `shadow only` cannot pair with `ground-level macro`.
 - `text carrier: reflection only` cannot pair with `reflective surface: none`.
+- `micro-text` other than `none` requires a dark field large enough to hold it without touching the subject or any emitter.
 
 ## Prompt Shape 提示词结构
 
@@ -279,7 +310,7 @@ Write the final prompt as five compact paragraphs:
 1. **Canvas, scale, and light architecture:** 9:16 vertical, the scene scale, the complementary pair with the emitted hue named exactly, where the ambient counter-field sits, the darkness share, the count and position of the anchor emitters, the window-light field with its density and near-warm to far-cool gradient, the one or two truthful off-hue points named by object and color, and what was extinguished.
 2. **Air:** turbidity level, the sky gradient from cool zenith to hue-contaminated horizon, the lifted black point with no pure black anywhere, contrast falling off with distance, and halos growing from tight in the foreground to merged and diffuse in the distance.
 3. **Scene fidelity:** the source subject, spatial invariants, viewpoint, and what remains recognizable.
-4. **Medium, human, reflection, text, and blend:** medium type and density with its scattering behavior; human scale and silhouette treatment; reflective surface, extent, and its broken quality; text carrier, exact wording, hue, lettering form, size, and its reflection; at least one blend zone described concretely.
+4. **Medium, human, reflection, text, and blend:** medium type and density with its scattering behavior; human scale and silhouette treatment; reflective surface, extent, and its broken quality; text carrier, exact wording, hue, lettering form, size, and its reflection; the micro-text texture blocks with their placement, value, and the statement that they neither glow nor read; at least one blend zone described concretely.
 5. **Mood and hard avoids.**
 
 Use decisive language. State what must go dark as clearly as what must be lit, and say explicitly that the air is dirty.
@@ -298,11 +329,12 @@ Use decisive language. State what must go dark as clearly as what must be lit, a
 10. Set the darkness allocation and the anchor emitter budget, including the text as one anchor.
 11. Decide the human treatment and the reflection extent.
 12. Resolve the text carrier, lettering form, wording, and placement.
-13. Compile the five-paragraph prompt.
-14. Generate with the supplied photo as reference.
-15. Inspect at full and thumbnail scale against the Quality Gate.
-16. Regenerate at most once with a targeted correction.
-17. Return the image and one brief rationale.
+13. Decide the micro-text texture: present or not, how many blocks, and where in the dark field they sit.
+14. Compile the five-paragraph prompt.
+15. Generate with the supplied photo as reference.
+16. Inspect at full and thumbnail scale against the Quality Gate.
+17. Regenerate at most once with a targeted correction.
+18. Return the image and one brief rationale.
 
 ## Targeted Correction 定向修正
 
@@ -314,6 +346,10 @@ Regenerate at most once, correcting only the observed failure:
 - **Two flat color blocks:** the hues met at a hard edge or split the frame in half. Name the blend zone and describe the transition on the wet ground concretely.
 - **Off-hue point missing:** name the specific object that should carry it and where it sits.
 - **Off-hue point too large:** shrink it toward a point and reduce its halo; it is a counterpoint, not a third field.
+- **Micro-text glowing:** restate it as unlit surface marks with no halo, bloom, or bleed.
+- **Micro-text legible:** restate that letterforms are marks, not words, and that no spelling should be attempted.
+- **Micro-text over the subject:** move both blocks fully into the dark field.
+- **Micro-text too crisp:** soften the edges into the haze so it reads as part of the frame, not an overlay.
 - **Lettering too soft:** heavier condensed weight, tighter spacing, squared terminals, and a tight bloom hugging the stroke instead of a wide halo.
 - **Concept-art drift:** the frame became painted sci-fi rather than a photograph. Restore real materials, real signage, plausible architecture, and photographic depth; remove pipes, cables, machinery, and invented structures.
 - **Air too clean:** the frame reads as clear mountain air. Restate the turbidity: haze film across the whole frame, contrast falling with distance, halos growing toward the background.
@@ -336,7 +372,7 @@ Regenerate at most once, correcting only the observed failure:
 
 ## Hard Avoids 负面约束
 
-Avoid dense neon signage filling the frame, cyan-and-magenta twin-hue clash, stacked signboards forming a wall of text, ultra-wide low-angle street perspective, a human whose clothing or gesture is legible, perfectly symmetrical mirrored reflection, a large central silhouette, skyline panorama backdrops, identifiable landmark composition, clear atmosphere-free night sky, portrait-photography logic where a person is the subject, glowing props, LED masks, handheld light sources, posed stances, wide-aperture background blur, cybernetic limbs, mechanical implants, flying vehicles, holographic projections, katakana neon as decoration, high-saturation violet-cyan gradients, cinematic key lighting, volumetric god rays, hard rim light, 3D render feel, over-sharpening, AI smoothing, commercial poster layout, large display headlines, logos, watermarks, floating overlay typography, glitch or scanline text effects, soft diffuse lettering halos, rounded or script letterforms, a flat wash in which every light shares one identical hue, traffic signals or car lights repainted into the governing hue, invented floating colored glows with no physical source, a counter-field that grows its own visible fixtures or beams, the two hues meeting at a hard edge or splitting the frame into halves, off-hue points enlarged into fields, a third hue family, painted concept-art rendering, matte-painting sci-fi interiors, exposed pipework and cable tangles as decoration, invented megastructures, crowds of indistinct figures filling the midground, illegible garbled signage text, halos or bloom on individual windows, windows bright enough to rival the anchor emitters, windows casting visible light onto walls or ground, perfectly uniform fully-lit window grids, dead pure-black buildings in a wide night frame, raising the anchor-emitter count to fake density, clear transparent night air, pure black sky, visible stars or a clean moon, crushed pure-black shadow, uniform halo size at every distance, full contrast retained into the far distance, and haze rendered as clouds, plumes, drifting smoke, or a fog bank.
+Avoid dense neon signage filling the frame, cyan-and-magenta twin-hue clash, stacked signboards forming a wall of text, ultra-wide low-angle street perspective, a human whose clothing or gesture is legible, perfectly symmetrical mirrored reflection, a large central silhouette, skyline panorama backdrops, identifiable landmark composition, clear atmosphere-free night sky, portrait-photography logic where a person is the subject, glowing props, LED masks, handheld light sources, posed stances, wide-aperture background blur, cybernetic limbs, mechanical implants, flying vehicles, holographic projections, katakana neon as decoration, high-saturation violet-cyan gradients, cinematic key lighting, volumetric god rays, hard rim light, 3D render feel, over-sharpening, AI smoothing, commercial poster layout, large display headlines, logos, watermarks, floating overlay typography, glitch or scanline text effects, soft diffuse lettering halos, rounded or script letterforms, a flat wash in which every light shares one identical hue, traffic signals or car lights repainted into the governing hue, invented floating colored glows with no physical source, a counter-field that grows its own visible fixtures or beams, the two hues meeting at a hard edge or splitting the frame into halves, off-hue points enlarged into fields, a third hue family, painted concept-art rendering, matte-painting sci-fi interiors, exposed pipework and cable tangles as decoration, invented megastructures, crowds of indistinct figures filling the midground, illegible garbled signage text, halos or bloom on individual windows, windows bright enough to rival the anchor emitters, windows casting visible light onto walls or ground, perfectly uniform fully-lit window grids, dead pure-black buildings in a wide night frame, raising the anchor-emitter count to fake density, clear transparent night air, pure black sky, visible stars or a clean moon, crushed pure-black shadow, uniform halo size at every distance, full contrast retained into the far distance, haze rendered as clouds, plumes, drifting smoke, or a fog bank, micro-text that glows or blooms, micro-text carrying readable words in any language, micro-text laid over the subject or a reflective surface, crisp vector-sharp overlay type, and any large readable headline set into the image.
 
 ## Output Format 输出格式
 
@@ -386,6 +422,9 @@ Before returning, verify:
 - Is the viewing order light and weather first, subject second, human third?
 - Does the reflection cover 35%-50% of the lower frame without being a symmetrical mirror?
 - Does the text sit on a named physical carrier rather than floating?
+- If micro-text is present: is it completely unlit, with no glow, halo, or bleed?
+- If micro-text is present: is it genuinely unreadable, and confined to the dark field away from subject and emitters?
+- Would switching the micro-text off change only texture, never composition or eye path?
 - Does the text use the emitted hue only, with no gradient and no second-color outline?
 - Is the lettering heavy, condensed, tightly spaced, with squared terminals and a bloom that hugs the stroke rather than a wide soft halo?
 - Is the text under 8% of frame height and not the first thing seen?
