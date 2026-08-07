@@ -1,0 +1,396 @@
+---
+name: neil-monochrome-night-v0-1
+description: "Restyle a user-supplied night or low-light photograph into a 9:16 night scene built on one complementary pair (amber against teal-green, red against cyan-blue, warm white against petrol blue, magenta against cool green) where the warm half emits from every real light source and the cool half fills sky, fog, and unlit distance as ambient air, the two visibly mixing on wet ground. Visible weather fills the frame, any human is a silhouette under 10% of frame height, one or two truthful off-hue points keep their real color, and a sharp condensed neon sign sits on a physical carrier. Emitter count and shadow share scale with the scene, and at street or city scale a field of small haloless lit windows gives the architecture mass. The air is deliberately dirty: a haze film across the frame, a glowing light-polluted sky that is never black, lifted blacks with no crushed shadow, contrast dying with distance, and halos widening toward the background. Use when the user supplies a night photo and wants complementary color tension and polluted-city atmosphere with photographic realism, rather than dense neon signage, clear night air, or painted concept art."
+---
+
+# neil-monochrome-night v0.5
+
+Restyle a supplied night photograph. Preserve the signature **脏空气、暖光冷场、补色对抗、湿地融合、窗光成体、人物极小**:
+
+- keep the air dirty: haze film, glowing sky, lifted blacks, contrast dying with distance;
+- let one complementary pair carry the frame: the emitted half owns every light source, the cool half fills the air;
+- make the two families mix visibly on the wet ground and in the sky gradient;
+- scale the light budget to the scene, and let a field of quiet lit windows give buildings their mass;
+- make the weather medium visibly suspended in that air;
+- reduce any human to a small silhouette;
+- keep it photographic, never painted.
+
+Return the generated image plus one brief creative rationale. Include the final prompt only when the user asks.
+
+## Decision Priority 决策优先级
+
+Resolve conflicts in this order:
+
+1. Keep the emitted hue owning every actual light source in the frame.
+2. Keep the air dirty: haze film, glowing sky, lifted blacks, contrast dying with distance. Clean air fails the style no matter what else is right.
+3. Keep the complementary counter-field ambient: no visible source, no beam, darker and lower in contrast than the emitters.
+4. Make the two families visibly mix somewhere — the wet ground and the sky gradient.
+5. Preserve the truthful off-hue points at their real color; do not repaint them.
+6. Preserve the darkness budget; do not brighten the frame to reveal detail.
+7. Keep the weather medium visibly present.
+8. Keep any human at silhouette scale.
+9. Preserve the source scene's recognizable geometry and spatial layout.
+10. Keep light sources few and concentrated.
+11. Place the neon text on a physical carrier without letting it lead the eye.
+
+Remove light before adding it. Darken before you saturate. When distance detail and dirty air conflict, the air wins.
+
+## Consent and Privacy 授权与隐私
+
+- Treat a supplied photo plus a restyle request as consent to generate; do not ask again.
+- Send only the final prompt and the required reference image to the generation service.
+- Do not browse, search, save, upload elsewhere, or share the user's source material.
+- Do not save source or generated images into project files unless asked.
+
+## Read the Photograph First 读图
+
+Build an internal **Scene Card** before any decision:
+
+- **Scene scale:** intimate, street, or city. Decide this first; it sets the emitter budget, the shadow share, and whether Layer 4 applies at all.
+- **Building presence:** how much built facade is visible and how far away, which determines the window-light field.
+- **Light inventory:** every existing light source, its position, color temperature, and apparent intensity.
+- **Native dominant hue:** the hue family that already governs the source, if any.
+- **Darkness map:** which regions are already dark and can stay dark.
+- **Reflective candidates:** wet ground, puddle, glass, polished floor, water, car body, window.
+- **Human presence:** how many people, their scale, whether any face is legible.
+- **Spatial invariants:** horizon, street direction, building edge, perspective lines that must survive.
+- **Weather evidence:** any existing rain, snow, mist, or wet residue.
+- **Existing air quality:** how clear the source air already is, how much sky is visible, and whether the source already shows haze, skyglow, or lifted blacks.
+- **Text carrier candidates:** existing signage, light box, window, or wall plane that could hold the lettering.
+- **Subject:** the single element the composition is actually about.
+
+If the source is a daylight or bright-interior photograph, say so and stop. This skill covers night and low-light input only.
+
+## Prompt Compiler 编译字段
+
+Resolve these fields in order. Compile only what becomes pixels.
+
+1. **Canvas and scale:** 9:16 vertical unless the user requests 3:4 or 4:5, plus the scene scale — intimate, street, or city.
+2. **Hue architecture:** the complementary pair, which half is emitted and which is the ambient counter-field, the counter-field's extent, the one or two truthful off-hue points, and at least one named blend zone.
+3. **Darkness allocation:** which regions go to shadow and how deep, per the scale row.
+4. **Emitter budget:** which anchor lights survive, which are extinguished, which are added.
+5. **Window-light field:** at street and city scale, which facades carry lit windows, their density, and the near-warm to far-cool gradient.
+6. **Turbidity and skyglow:** haze level, the sky gradient from cool zenith to contaminated horizon, the lifted black point, distance decay, and halo scaling by distance.
+7. **Weather medium:** type, density, and how it interacts with the light.
+8. **Human treatment:** scale reduction, silhouette conversion, or removal.
+9. **Reflection:** surface, extent, and how faithfully it mirrors.
+10. **Neon text:** carrier, lettering form, exact wording, hue, size, placement, and its reflection.
+11. **Scene fidelity:** what geometry must remain recognizable.
+12. **Mood and hard avoids.**
+
+## Light Layering Engine 光源分层引擎
+
+Light is built in five layers. Layers 1, 2, 3, and 5 are always mandatory. Layer 4 applies at street and city scale only.
+
+### Layer 1 — Emitted hue 主发光色
+
+**One hue owns every actual light source and governs the lit areas.** Choose the pair from the Variation Engine; this is its emitted half.
+
+- Specify it in the prompt with a concrete name such as `sodium amber`, `signal red`, `warm white`, or `magenta-pink`.
+- Do not weaken it with `pale`, `muted`, `desaturated`, or `pastel` wording. It is restrained by **area and darkness**, not by desaturation.
+- Every sign, tube, lamp, window, and screen in the frame belongs to this hue, except the truthful off-hue points in Layer 3.
+- Neutral blacks, grays, and near-neutral shadow are not counted as hues.
+
+### Layer 2 — Complementary counter-field 补色对抗层
+
+The governing hue is answered by its **complementary opposite**, carried by the environment. This layer is required.
+
+**The governing rule of this whole engine:** the governing hue is the **emitted light** (sign, tube, lamp, window, screen). The complementary hue is the **ambient field** (sky, fog, distant air, unlit far background). Warm emitters inside cool air is the default reading; the reverse is permitted but is not the default.
+
+Fixed complementary pairs. Choose one:
+
+| Emitted (governing) | Ambient (counter-field) |
+|---|---|
+| sodium amber / warm yellow | deep teal-green |
+| signal red | cold cyan-blue |
+| warm white | petrol blue |
+| magenta-pink | cool green |
+
+Rules:
+
+- The counter-field occupies roughly **25%-35% of the frame**, concentrated in sky, fog, distance, and unlit structure. It is a field, not a point.
+- In the sky it is not flat. It holds the upper sky and gives way to the emitted hue near the horizon, per the skyglow gradient in the Air Engine. That vertical transition is the largest blend zone in the frame.
+- The counter-field is **ambient, not emissive**. It has no visible source, casts no beam, and never becomes a second sign or lamp. If it starts to read as its own light fixture, it has failed.
+- The governing hue still owns the **light sources**: every actual emitter in the frame belongs to it or to Layer 3.
+- Keep the counter-field darker and lower in contrast than the emitted hue. Opposition comes from **hue distance, not equal brightness**.
+- Do not add a third hue family. Neutral blacks and grays remain uncounted.
+
+### Layer 3 — Truthful off-hue points 真实异色点
+
+**One to two small lights keep their own physically truthful color temperature**, independent of both layers above. Choose only from things that really are that color: traffic signal red/amber/green, sodium street lamp, car head or tail light, warm shopfront window, cold service light.
+
+- Total area stays **under 5% of the frame**. Points and small patches only.
+- Each must be a real object visible in or plausible for the source scene. Never an invented floating glow.
+- Each must be visibly different from the governing hue. If the governing hue is signal red, choose green or warm white, not another red.
+- State each one explicitly in the prompt: the object, its color, roughly where it sits.
+
+### Layer 4 — Structural window light 建筑结构光
+
+**Only for street scale and city scale. Omit entirely at intimate scale.**
+
+Lit windows are **not light sources**. They are the texture of the architecture. Treating them as emitters is the single fastest way to turn a city frame into mush.
+
+- Render them as a **dense field of small clean rectangles**: crisp edges, no halo, no bloom, no visible beam, no light cast onto anything nearby.
+- Keep them in the **midtones, not the highlights**. They must stay dimmer than any Layer 1 emitter. They give the darkness structure; they do not brighten the frame.
+- They may cover **10%-40% of a building facade** while contributing almost nothing to the brightest-region budget.
+- **Depth gradient (required):** near windows read warm and individually distinct; distant windows are progressively tinted toward the counter-field hue, smaller, softer, and merging into rows. This is atmospheric perspective, and it extends the complementary opposition into the architecture.
+- Vary the pattern. Irregular occupancy — dark floors, half-lit rows, scattered gaps — reads as a real building. A fully uniform grid reads as a render.
+- They do not consume the Layer 1 emitter budget and are never counted among the one-to-three concentrated sources.
+
+At city scale this layer is what supplies the sense of mass. Without it a wide night frame reads as an empty stage with three lamps on it.
+
+### Layer 5 — Blend zones 融合区
+
+Where the emitted hue meets the counter-field they must visibly mix. This is where the complementary opposition stops looking like two flat color blocks and starts looking like light.
+
+- **On the reflective surface (primary):** the wet ground carries both families at once. The emitted hue pools where the light falls; the counter-field tints the wet areas beyond its reach; between them runs a transitional band that is neither. **This is the most important blend zone; use it whenever a reflective surface exists.**
+- **In the medium:** fog, rain, or snow near an emitter takes that emitter's color for a short radius, then returns to the counter-field further out.
+- **At the halo edge:** each light's bloom fades through a transitional tint before reaching darkness.
+
+Name at least one blend zone explicitly in the prompt, and prefer the reflective surface. A frame where the two hues meet at a hard edge, or occupy separate halves without overlap, has failed this layer.
+
+## Air Engine 空气引擎
+
+Air is two separate things and both are mandatory. **Turbidity** is a film across the whole frame. **Medium** is visible particles in the foreground. A frame with medium but no turbidity looks like clean mountain air after rain, not a city.
+
+### Atmospheric turbidity 大气浑浊度
+
+This is a dense, lived-in, polluted city at night. The air carries suspended particulate, and every rule below follows from that.
+
+- **No black sky.** The sky is lit from below by the city itself. Build a vertical gradient: darkest and coolest at the zenith, progressively brighter and warmer toward the horizon and toward any dense cluster of light. The sky is never pure black and never a clean gradient to nothing.
+- **The skyglow gradient carries the complementary opposition.** The upper sky holds the counter-field hue; the lower sky is contaminated by the emitted hue bleeding upward from the streets. This is where the two families meet at scale.
+- **Lifted black point.** The darkest region in the frame retains roughly 8%-15% luminance and a visible hue cast. No crushed pure black anywhere, at any size. Shadow is dim, not empty.
+- **Distance decay.** Contrast falls off with distance. Near objects are crisp; midground softens; far buildings lose edge definition and dissolve toward the sky value. Depth is built by haze, not by darkness.
+- **No stars, no clear moon, no clean night sky.** Visibility overhead is closed off.
+- Keep the turbidity a **film, not smoke**. It reduces contrast and lifts blacks across the whole frame; it does not become visible clouds, drifting plumes, or a fog bank.
+
+### Halo scaling 光晕随距离放大
+
+Turbid air makes light bloom. Bloom size is a function of distance, not of brightness.
+
+| Distance | Halo behavior |
+|---|---|
+| foreground emitters and the neon text | tight bloom hugging the source, edges still legible |
+| midground | halo roughly two to three times the source, soft edge |
+| distant lights and window fields | halos merge into a low diffuse glow with no individual source readable |
+
+This gradient is what sells the depth. Uniform halo size at every distance reads as a clean-air render.
+
+### Weather medium 天气介质
+
+The weather medium is mandatory, not decorative. It is what makes the light visible.
+
+- Choose one medium from the Variation Engine.
+- The medium must be **legible as individual particles or as visible volume**: distinct snowflakes, individual rain streaks, suspended petals, or a readable fog gradient around each light source.
+- Light passing through the medium must bloom or scatter. State this explicitly in the prompt.
+- For `雨后无雨`, there are no falling particles; the medium becomes surface water and a faint haze in the light cones.
+- Bind the medium to whichever light is reaching it. Snow under the governing amber reads amber; the same snow drifting past a green signal picks up green for that short radius. The medium is what makes the blend zones visible.
+
+Removing the medium must visibly empty the frame. If it would not, the medium is decorative and the prompt must be tightened.
+
+## Darkness and Light Budget 暗部与光源预算
+
+**Both budgets scale with the scene. Set the scale first, then read the row.**
+
+| Scene scale | What it covers | Concentrated emitters | Shadow share |
+|---|---|---|---|
+| **intimate 近景** | one room, one corridor, one object, one shopfront | 1–3 | 60%–75% |
+| **street 街道** | one street, one intersection, one building facade | 3–8 | 55%–70% |
+| **city 城市** | overhead view, skyline, multiple blocks | 3–8 anchors | 45%–60% |
+
+- The brightest single region occupies no more than 15% at any scale.
+- The neon text counts as one concentrated emitter.
+- At street and city scale, the emitters above are the **anchors** that carry the eye. Layer 4 window light fills the rest and is counted separately.
+- At city scale, do not raise the anchor count past 8. Density comes from Layer 4, not from more lamps. Eight competing halos is a mess; eight anchors over a field of quiet windows is a city.
+- Extinguish source lights that scatter the eye. Preserving photographic truth does not require preserving every lamp.
+- **Shadow share is not black share.** The shadow percentages above describe how much of the frame is dim. Per the Air Engine, none of it reaches pure black: the darkest region holds roughly 8%-15% luminance with a visible hue cast. A frame that hits the shadow number by crushing to black has failed.
+- No cinematic key-light modeling, no volumetric god rays, no dramatic rim lighting.
+
+## Human Scale 人物尺度
+
+- Any human occupies **no more than 10% of frame height** and reads as a silhouette.
+- No legible face, clothing detail, or gesture.
+- The viewing order must be: light and weather first, subject second, human third.
+- If the source contains a large or central figure, reduce it by recomposition, distance, or removal. Do not simply darken a large figure and call it a silhouette.
+
+## Reflection System 反射系统
+
+- When a reflective surface exists or can plausibly exist, it occupies **35%-50% of the lower frame**.
+- The reflection is **broken, not mirrored**: ripple displacement, wet-asphalt diffusion, partial coverage, or interruption by dry patches.
+- Never build a perfectly symmetrical vertical mirror of the upper frame.
+- The reflection carries both hue families downward and is where their blend zone lives. It is the main reason the lower frame is not empty.
+- For the `无反射` option, the lower frame is carried by fog or falling snow instead, and darkness extends further.
+
+## Neon Text System 霓虹文字
+
+One small lettering element. It belongs to the scene, not to the layout.
+
+- **Carrier is mandatory.** Choose from the Variation Engine: side-mounted sign, light box, window interior, wall projection, or reflection-only. Floating overlay text is a failure.
+- **Hue:** the governing emitted hue. The text is an emitter, so it never takes the counter-field color and never carries a gradient of its own.
+- **Budget:** the text counts as one of the one-to-three light sources.
+- **Form — keep it sharp, not soft.** Heavy condensed uppercase sans-serif, tight letter-spacing, squared terminals, hard-edged strokes. The glow is a **tight high-intensity bloom hugging the stroke**, not a wide soft halo. Optionally cut one word into a solid filled block with the letters knocked out in the dark, set against the rest in outline tube form; the contrast between filled and hollow is what makes it read as deliberate.
+- **Forbidden treatments:** soft diffuse halos, rounded or humanist letterforms, script or handwriting, glitch displacement, scanline breaks, chromatic aberration, katakana, gradients, drop shadows, outlines in a second color.
+- **Size:** no more than 8% of frame height. Sharpness carries it, not scale.
+- **Content:** one to three English words, or two to six Chinese characters. Short. It names a feeling or a place fragment; it does not describe the picture.
+- **Reflection:** when a reflective surface is present, the lettering appears in it.
+- **Hierarchy:** the text is never the first thing seen. If it leads the eye, reduce its size or brightness.
+
+If the user supplies exact wording, reproduce it verbatim. Otherwise author one short line from the scene.
+
+## Variation Engine 变化引擎
+
+Choose one option per axis before compiling. If recent outputs repeat a combination, change at least two axes.
+
+**Scene scale is not on this table.** It is read from the source photograph, never chosen at random, and it gates the emitter budget, the shadow share, and the window-density axis.
+
+| Axis | Options |
+|---|---|
+| complementary pair | amber ↔ teal-green / signal red ↔ cyan-blue / warm white ↔ petrol blue / magenta-pink ↔ cool green |
+| off-hue point | traffic signal green / traffic signal red / sodium street lamp / car taillight / warm shopfront window / cold service light |
+| blend zone | reflection overlap / medium halo / bloom edge transition |
+| window density | sparse scattered / half-lit rows / dense with dark gaps / not applicable at intimate scale |
+| turbidity | light haze / settled smog / heavy particulate |
+| skyglow strength | faint band at horizon / broad dome over the lit area / whole sky contaminated |
+| lettering form | all outline tube / one word filled block + rest outline / all filled block knocked out |
+| atmospheric medium | falling snow / fine rain streaks / after-rain no fall / falling petals / night fog |
+| reflective surface | mirror puddle / diffuse wet asphalt / glass layer with droplets / none |
+| human | none / distant silhouette / mid-distance back view / shadow only |
+| viewpoint | street eye-level / high overhead / ground-level macro / interior looking out |
+| subject | street depth / single object / building facade / vehicle / tree |
+| text carrier | side-mounted sign / light box / window interior / wall projection / reflection only |
+
+**Compatibility rules**
+
+- The off-hue point must be visibly different from both halves of the complementary pair. `signal red ↔ cyan-blue` cannot take `traffic signal red` or `car taillight`; `amber ↔ teal-green` cannot take `sodium street lamp` or `traffic signal green`.
+- `window density` must be `not applicable` at intimate scale, and must be one of the other three at street or city scale.
+- `skyglow strength` must be `faint band at horizon` at intimate scale when little sky is visible; at city scale prefer `broad dome` or `whole sky contaminated`.
+- `heavy particulate` cannot pair with `after-rain no fall`; rain has just scrubbed the air. Use `light haze` or `settled smog` instead.
+- `blend zone: reflection overlap` requires a reflective surface other than `none`, and is the preferred choice whenever one exists.
+- `all filled block knocked out` requires the text to sit on a light box or solid sign, not a wall projection or reflection-only carrier.
+- `ground-level macro` requires `single object` and `human: none`.
+- `reflective surface: none` requires `night fog` or `falling snow`, or the lower frame reads empty.
+- `shadow only` cannot pair with `ground-level macro`.
+- `text carrier: reflection only` cannot pair with `reflective surface: none`.
+
+## Prompt Shape 提示词结构
+
+Write the final prompt as five compact paragraphs:
+
+1. **Canvas, scale, and light architecture:** 9:16 vertical, the scene scale, the complementary pair with the emitted hue named exactly, where the ambient counter-field sits, the darkness share, the count and position of the anchor emitters, the window-light field with its density and near-warm to far-cool gradient, the one or two truthful off-hue points named by object and color, and what was extinguished.
+2. **Air:** turbidity level, the sky gradient from cool zenith to hue-contaminated horizon, the lifted black point with no pure black anywhere, contrast falling off with distance, and halos growing from tight in the foreground to merged and diffuse in the distance.
+3. **Scene fidelity:** the source subject, spatial invariants, viewpoint, and what remains recognizable.
+4. **Medium, human, reflection, text, and blend:** medium type and density with its scattering behavior; human scale and silhouette treatment; reflective surface, extent, and its broken quality; text carrier, exact wording, hue, lettering form, size, and its reflection; at least one blend zone described concretely.
+5. **Mood and hard avoids.**
+
+Use decisive language. State what must go dark as clearly as what must be lit, and say explicitly that the air is dirty.
+
+## Generation Workflow 执行流程
+
+1. Inspect the supplied photo. Build the Scene Card.
+2. Confirm the source is night or low-light. Stop if it is not.
+3. Fix the scene scale — intimate, street, or city — and read the emitter budget and shadow share from the scale table.
+4. Select one complete variation recipe; check the compatibility rules.
+5. Set the complementary pair. Assign the emitted half to every real light source and the ambient half to sky, fog, and unlit distance.
+6. Name the one or two truthful off-hue points as real objects, each visibly different from both halves.
+7. At street or city scale, lay out the window-light field: which facades, what density, and the near-warm to far-cool gradient. Skip at intimate scale.
+8. Choose the blend zone and describe concretely how the two families mix there. Prefer the wet ground.
+9. Set the turbidity level, the skyglow gradient, the lifted black point, and the halo scaling by distance.
+10. Set the darkness allocation and the anchor emitter budget, including the text as one anchor.
+11. Decide the human treatment and the reflection extent.
+12. Resolve the text carrier, lettering form, wording, and placement.
+13. Compile the five-paragraph prompt.
+14. Generate with the supplied photo as reference.
+15. Inspect at full and thumbnail scale against the Quality Gate.
+16. Regenerate at most once with a targeted correction.
+17. Return the image and one brief rationale.
+
+## Targeted Correction 定向修正
+
+Regenerate at most once, correcting only the observed failure:
+
+- **Flat single-color wash:** the counter-field was absorbed into the emitted hue. Name the complementary color and the exact regions it must occupy: sky, fog, unlit distance.
+- **Counter-field turned emissive:** it grew visible fixtures or beams. Restate it as ambient air and unlit surface with no source.
+- **Counter-field overpowering:** reduce its brightness and contrast, not its hue. Opposition comes from hue distance, not equal luminance.
+- **Two flat color blocks:** the hues met at a hard edge or split the frame in half. Name the blend zone and describe the transition on the wet ground concretely.
+- **Off-hue point missing:** name the specific object that should carry it and where it sits.
+- **Off-hue point too large:** shrink it toward a point and reduce its halo; it is a counterpoint, not a third field.
+- **Lettering too soft:** heavier condensed weight, tighter spacing, squared terminals, and a tight bloom hugging the stroke instead of a wide halo.
+- **Concept-art drift:** the frame became painted sci-fi rather than a photograph. Restore real materials, real signage, plausible architecture, and photographic depth; remove pipes, cables, machinery, and invented structures.
+- **Air too clean:** the frame reads as clear mountain air. Restate the turbidity: haze film across the whole frame, contrast falling with distance, halos growing toward the background.
+- **Black sky:** the sky went to pure black or a clean void. Restate the skyglow gradient — cool at the zenith, contaminated by the emitted hue toward the horizon, never black.
+- **Crushed blacks:** shadow reached pure black. Restate the lifted black point at roughly 8%-15% luminance with a visible hue cast.
+- **Turbidity became smoke:** haze turned into visible clouds, plumes, or a fog bank. Restate it as a thin film that lowers contrast, not a weather event.
+- **Uniform halos:** every light blooms the same regardless of distance. Restate the three-tier halo scaling.
+- **Empty stage at scale:** a wide frame with only a few lamps and dead black buildings. Add the Layer 4 window field across the visible facades; do not add more anchor emitters.
+- **Window mush:** every window grew a halo and the facades blurred into glow. Restate windows as crisp small rectangles in the midtones with no bloom and no cast light.
+- **Window grid too regular:** break the pattern with dark floors, half-lit rows, and scattered gaps.
+- **Flat window depth:** all windows read at one temperature. Restate the gradient — near warm and distinct, far tinted toward the counter-field and merging.
+- **Frame too bright:** deepen shadow share and remove one light source rather than lowering exposure globally.
+- **Medium invisible:** increase particle size or density and force visible scattering around each light.
+- **Human too prominent:** push the figure further back, reduce its share, or remove it.
+- **Mirror reflection:** add ripple displacement and dry interruptions.
+- **Text leads the eye:** reduce size and halo, or move it to a more distant carrier.
+- **Floating text:** bind it to a named physical carrier.
+- **Scene lost:** restore the spatial invariant from the Scene Card.
+- **Neon sprawl:** extinguish signage and return to one to three sources.
+
+## Hard Avoids 负面约束
+
+Avoid dense neon signage filling the frame, cyan-and-magenta twin-hue clash, stacked signboards forming a wall of text, ultra-wide low-angle street perspective, a human whose clothing or gesture is legible, perfectly symmetrical mirrored reflection, a large central silhouette, skyline panorama backdrops, identifiable landmark composition, clear atmosphere-free night sky, portrait-photography logic where a person is the subject, glowing props, LED masks, handheld light sources, posed stances, wide-aperture background blur, cybernetic limbs, mechanical implants, flying vehicles, holographic projections, katakana neon as decoration, high-saturation violet-cyan gradients, cinematic key lighting, volumetric god rays, hard rim light, 3D render feel, over-sharpening, AI smoothing, commercial poster layout, large display headlines, logos, watermarks, floating overlay typography, glitch or scanline text effects, soft diffuse lettering halos, rounded or script letterforms, a flat wash in which every light shares one identical hue, traffic signals or car lights repainted into the governing hue, invented floating colored glows with no physical source, a counter-field that grows its own visible fixtures or beams, the two hues meeting at a hard edge or splitting the frame into halves, off-hue points enlarged into fields, a third hue family, painted concept-art rendering, matte-painting sci-fi interiors, exposed pipework and cable tangles as decoration, invented megastructures, crowds of indistinct figures filling the midground, illegible garbled signage text, halos or bloom on individual windows, windows bright enough to rival the anchor emitters, windows casting visible light onto walls or ground, perfectly uniform fully-lit window grids, dead pure-black buildings in a wide night frame, raising the anchor-emitter count to fake density, clear transparent night air, pure black sky, visible stars or a clean moon, crushed pure-black shadow, uniform halo size at every distance, full contrast retained into the far distance, and haze rendered as clouds, plumes, drifting smoke, or a fog bank.
+
+## Output Format 输出格式
+
+```markdown
+![neil-monochrome-night v0.1](absolute-image-path-or-rendered-image)
+
+**创作思路**
+
+[One short Chinese paragraph: the chosen hue, what was extinguished, how the medium carries the light, and where the text sits.]
+```
+
+Keep the rationale to one to three sentences. Include the full prompt only when the user asks.
+
+When running in an environment without image generation, return the compiled five-paragraph prompt instead, plus the recipe line.
+
+## Quality Gate 质量门
+
+Before returning, verify:
+
+- Are both halves of one complementary pair present, and only that pair?
+- Does the emitted hue own every actual light source in the frame?
+- Is the counter-field ambient — sky, fog, unlit distance — with no visible fixture or beam of its own?
+- Does the counter-field occupy roughly 25%-35%, and stay darker and lower in contrast than the emitters?
+- Is there at least one place, preferably the wet ground, where the two families visibly mix instead of meeting at a hard edge?
+- Do the hues avoid splitting the frame into two clean halves?
+- Does the air read as a dense polluted city rather than clear night air?
+- Is the sky free of pure black, with a gradient from cool zenith to hue-contaminated horizon?
+- Does the darkest region hold visible luminance and a hue cast, with no crushed black anywhere?
+- Does contrast fall off with distance so that far buildings dissolve toward the sky value?
+- Do halos grow with distance — tight in front, merged and diffuse at the back?
+- Did the turbidity stay a film rather than becoming visible clouds, plumes, or a fog bank?
+- Was the scene scale fixed before anything else, and do the emitter count and shadow share match its row?
+- At street or city scale, is there a window-light field giving the buildings mass rather than dead black shapes?
+- Do the windows read as crisp small rectangles with no halo, no bloom, and no light cast on their surroundings?
+- Do the windows stay in the midtones, dimmer than every anchor emitter?
+- Is the window pattern irregular — dark floors, half-lit rows, gaps — rather than a uniform grid?
+- Do near windows read warm and distinct while distant ones tint toward the counter-field and merge?
+- Are there one or two truthful off-hue points, each a real object that would genuinely be that color, totalling under 5%?
+- Would a viewer believe the traffic signals, street lamps, and car lights, or have they been repainted?
+- Does the frame still read as a photograph rather than painted concept art?
+- Is 55%-75% of the frame in shadow, with the brightest region under 15%?
+- Are there only one to three concentrated light sources, counting the text?
+- Is the weather medium legible as particles or visible volume?
+- Does light visibly scatter or bloom through the medium?
+- Would removing the medium visibly empty the frame?
+- Is every human under 10% of frame height and unreadable as an individual?
+- Is the viewing order light and weather first, subject second, human third?
+- Does the reflection cover 35%-50% of the lower frame without being a symmetrical mirror?
+- Does the text sit on a named physical carrier rather than floating?
+- Does the text use the emitted hue only, with no gradient and no second-color outline?
+- Is the lettering heavy, condensed, tightly spaced, with squared terminals and a bloom that hugs the stroke rather than a wide soft halo?
+- Is the text under 8% of frame height and not the first thing seen?
+- Does the text appear in the reflection when a reflective surface exists?
+- Would the image still stand if the text were switched off?
+- At thumbnail scale, can you still read the complementary pair and locate the emitters?
+- Is the source scene's geometry still recognizable?
+- Placed beside a dense twin-hue neon street photograph, does this read as a clearly different image?
