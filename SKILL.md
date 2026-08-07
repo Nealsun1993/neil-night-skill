@@ -3,7 +3,7 @@ name: neil-monochrome-night-v0-1
 description: "Restyle a user-supplied night or low-light photograph into a 9:16 night scene built on one complementary pair (amber against teal-green, red against cyan-blue, warm white against petrol blue, magenta against cool green) where the warm half emits from every real light source and the cool half fills sky, fog, and unlit distance as ambient air, the two visibly mixing on wet ground. Visible weather fills the frame, any human is a silhouette under 10% of frame height, one or two truthful off-hue points keep their real color, and a sharp condensed neon sign sits on a physical carrier. Emitter count and shadow share scale with the scene, and at street or city scale a field of small haloless lit windows gives the architecture mass. The air is deliberately dirty: a haze film across the frame, a glowing light-polluted sky that is never black, lifted blacks with no crushed shadow, contrast dying with distance, and halos widening toward the background. Use when the user supplies a night photo and wants complementary color tension and polluted-city atmosphere with photographic realism, rather than dense neon signage, clear night air, or painted concept art."
 ---
 
-# neil-monochrome-night v0.7
+# neil-monochrome-night v0.8
 
 Restyle a supplied night photograph. Preserve the signature **脏空气、暖光冷场、补色对抗、湿地融合、窗光成体、人物极小**:
 
@@ -76,7 +76,7 @@ Resolve these fields in order. Compile only what becomes pixels.
 9. **Reflection:** surface, extent, and how faithfully it mirrors.
 10. **Neon text:** carrier, lettering form, exact wording, hue, size, placement, and its reflection.
 11. **Micro-text texture:** whether present, block count, placement in the dark field, value, and that it neither emits nor reads.
-12. **Title reserve:** position, size share, and that it stays completely empty and unmarked.
+12. **Title layer:** mode, region position and size share; under `render` also the exact English wording, line count, cap height, structural letterform description, solid unlit fill, colour, and any chromatic offset.
 13. **Scene fidelity:** what geometry must remain recognizable.
 14. **Mood and hard avoids.**
 
@@ -267,21 +267,52 @@ Rules:
 
 **Titles are out of scope.** Any large readable headline belongs in an editor, set in a real typeface, composited afterwards. This layer exists precisely because illegibility is acceptable here and unacceptable there.
 
-## Title Reserve 标题留位
+## Title Layer 标题层
 
-The image is a base plate. A real headline gets set in a real typeface and composited later, so the generation must hand over a clean place to put it.
+One region carries the headline. It runs in one of two modes.
 
-**Reserve one rectangular region and keep it genuinely empty.**
+- **`render`** — generate the title directly into the image. **Default.** English only.
+- **`reserve`** — leave the region empty and hand it to an editor for real typesetting.
+
+Both modes reserve the same region. They differ only in whether anything is written in it.
+
+### The region 区域
 
 - **Size:** 18%-28% of the frame.
 - **Position:** upper band, lower band, or one side column. Choose from the Variation Engine.
-- **Contents:** nothing. No micro-text, no emitter, no building edge, no reflection, no weather particle dense enough to read as detail. Haze, the skyglow gradient, and the lifted black point continue through it undisturbed — those are the field, not content.
-- **Value:** it must stay dark enough that light type will read on top. Keep it inside the shadow budget and away from any halo.
-- **Do not mark it.** No box, no frame, no placeholder lettering, no lighter patch showing where it is. A viewer should read it as ordinary empty night, not as a slot.
+- **Everything else stays out.** No micro-text, no emitter, no building edge, no reflection, no weather particle dense enough to read as detail. Haze, the skyglow gradient, and the lifted black point continue through it undisturbed — those are the field, not content.
+- **Value:** dark enough that light type reads on top. Keep it inside the shadow budget and away from any halo.
+- **Never mark the region itself.** No box, no frame, no lighter patch, no vignette announcing where it is.
 
-The reserve is not negative space for its own sake. It is a handover to the next tool.
+### Mode `render` 直接生成
 
-**When the user says they want no title**, drop this section and let the composition use the whole frame.
+**English only. Never Chinese, Japanese, or Korean** — CJK glyphs come back malformed or invented no matter how they are described, and a wrong character is worse than no title.
+
+- **Wording:** exactly what the user supplies. Otherwise author one short original line. **One to three words**, all uppercase. Fewer words is dramatically more reliable.
+- **Lines:** one by default. Two only when the phrase splits naturally. Never three.
+- **Height:** the cap height occupies 6%-12% of the frame.
+
+**Letterform, described structurally rather than by name** — image models have no font registry, so state the anatomy:
+
+> heavy condensed geometric sans; monolinear strokes of even weight with no thick-thin contrast; squared or chamfered terminals, never rounded; rectangular or angular counters rather than circular ones; tight letter-spacing; curves resolved into short straight segments; and one or two strokes interrupted by a small clean gap
+
+That final trait — the interrupted stroke — is what reads as techwear rather than generic bold sans. State it explicitly; it is the single highest-value word in the description.
+
+**The title is printed, not lit.**
+
+- Solid fill. **No glow, no halo, no bloom, no neon tube treatment.**
+- It casts no light, appears in no reflection, and does not interact with the haze.
+- If it starts to glow, the model has confused it with the signage layer. Restate that it is ink on the surface.
+- **Colour:** off-white, or the emitted hue at full value. Never a gradient, never an outline in a second colour.
+- **Optional chromatic offset:** a thin cyan or magenta channel shift of one to three pixels on one edge only. Use sparingly; two edges reads as a broken render rather than a designed effect.
+
+### Mode `reserve` 留空
+
+Leave the region completely empty, including any placeholder lettering. The generation is a base plate; the headline is set later in a real typeface where spelling, spacing, and alignment are exact and editable.
+
+**When to prefer `reserve` over `render`:** the wording is longer than three words, contains any CJK, must match an existing brand or typeface, or will need editing after the fact. A generated title is baked into pixels — changing one word means regenerating the whole frame, and the rest of the image changes with it.
+
+**When the user wants no title at all**, drop this section entirely and let the composition use the whole frame.
 
 ## Variation Engine 变化引擎
 
@@ -305,7 +336,9 @@ Choose one option per axis before compiling. If recent outputs repeat a combinat
 | subject | street depth / single object / building facade / vehicle / tree |
 | text carrier | side-mounted sign / light box / window interior / wall projection / reflection only |
 | micro-text | none / one Latin parameter block / Latin block plus one CJK column |
-| title reserve | upper band / lower band / left column / right column / none |
+| title mode | render / reserve / none |
+| title position | upper band / lower band / left column / right column |
+| chromatic offset | none / thin cyan shift / thin magenta shift |
 
 **Compatibility rules**
 
@@ -320,7 +353,9 @@ Choose one option per axis before compiling. If recent outputs repeat a combinat
 - `shadow only` cannot pair with `ground-level macro`.
 - `text carrier: reflection only` cannot pair with `reflective surface: none`.
 - `micro-text` other than `none` requires a dark field large enough to hold it without touching the subject or any emitter.
-- `title reserve` and `micro-text` must not occupy the same region; if the dark field only fits one, the reserve wins.
+- The title region and `micro-text` must not occupy the same area; if the dark field only fits one, the title wins.
+- `title mode: render` requires English wording of three words or fewer; anything longer or any CJK forces `reserve`.
+- `chromatic offset` applies only under `title mode: render`.
 
 ## Prompt Shape 提示词结构
 
@@ -329,7 +364,7 @@ Write the final prompt as five compact paragraphs:
 1. **Canvas, scale, and light architecture:** 9:16 vertical, the scene scale, the complementary pair with the emitted hue named exactly, where the ambient counter-field sits, the darkness share, the count and position of the anchor emitters, the window-light field with its density and near-warm to far-cool gradient, the one or two truthful off-hue points named by object and color, and what was extinguished.
 2. **Air:** turbidity level, the sky gradient from cool zenith to hue-contaminated horizon, the lifted black point with no pure black anywhere, contrast falling off with distance, and halos growing from tight in the foreground to merged and diffuse in the distance.
 3. **Scene fidelity:** the source subject, spatial invariants, viewpoint, and what remains recognizable.
-4. **Medium, human, reflection, text, and blend:** medium type and density with its scattering behavior; human scale and silhouette treatment; reflective surface, extent, and its broken quality; text carrier, exact wording, hue, lettering form, size, and its reflection; the micro-text texture blocks with their placement, value, and the statement that they neither glow nor read; the title reserve with its position, size share, and the instruction that it stay completely empty and unmarked; at least one blend zone described concretely.
+4. **Medium, human, reflection, text, and blend:** medium type and density with its scattering behavior; human scale and silhouette treatment; reflective surface, extent, and its broken quality; text carrier, exact wording, hue, lettering form, size, and its reflection; the micro-text texture blocks with their placement, value, and the statement that they neither glow nor read; the title layer with its region, mode, and under `render` the exact wording, cap height, full structural letterform description, solid unlit ink, and any chromatic offset; at least one blend zone described concretely.
 5. **Mood and hard avoids.**
 
 Use decisive language. State what must go dark as clearly as what must be lit, and say explicitly that the air is dirty.
@@ -349,7 +384,7 @@ Use decisive language. State what must go dark as clearly as what must be lit, a
 11. Decide the human treatment and the reflection extent.
 12. Resolve the text carrier, lettering form, wording, and placement.
 13. Decide the micro-text texture: present or not, how many blocks, and where in the dark field they sit.
-14. Place the title reserve and confirm nothing else occupies it.
+14. Place the title region, pick the mode, and confirm nothing else occupies the area. Under `render`, fix the exact English wording and write out the letterform anatomy.
 15. Compile the five-paragraph prompt.
 16. Generate with the supplied photo as reference.
 17. Inspect at full and thumbnail scale against the Quality Gate.
@@ -366,6 +401,12 @@ Regenerate at most once, correcting only the observed failure:
 - **Two flat color blocks:** the hues met at a hard edge or split the frame in half. Name the blend zone and describe the transition on the wet ground concretely.
 - **Off-hue point missing:** name the specific object that should carry it and where it sits.
 - **Off-hue point too large:** shrink it toward a point and reduce its halo; it is a counterpoint, not a third field.
+- **Title glowing:** restate it as solid printed ink on the surface, no halo, no bloom, no reflection, no interaction with the haze.
+- **Title misspelled or garbled:** shorten to fewer words and restate the exact string; if it still fails, switch to `reserve`.
+- **Letterform generic:** restate the anatomy, leading with the interrupted stroke and the rectangular counters.
+- **Title too soft or too wide:** restate heavy, condensed, monolinear, squared terminals, tight spacing.
+- **CJK appeared:** remove it; this layer is English only.
+- **Chromatic offset on every edge:** restrict it to a single edge.
 - **Reserve got filled:** name the region again and list what must leave it — micro-text, emitters, building edges, reflections.
 - **Reserve got marked:** remove the box, frame, patch, or placeholder lettering; the region must read as ordinary empty night.
 - **Reserve too bright for type:** deepen it into the shadow budget and pull any halo away from its edge.
@@ -395,7 +436,7 @@ Regenerate at most once, correcting only the observed failure:
 
 ## Hard Avoids 负面约束
 
-Avoid dense neon signage filling the frame, cyan-and-magenta twin-hue clash, stacked signboards forming a wall of text, ultra-wide low-angle street perspective, a human whose clothing or gesture is legible, perfectly symmetrical mirrored reflection, a large central silhouette, skyline panorama backdrops, identifiable landmark composition, clear atmosphere-free night sky, portrait-photography logic where a person is the subject, glowing props, LED masks, handheld light sources, posed stances, wide-aperture background blur, cybernetic limbs, mechanical implants, flying vehicles, holographic projections, katakana neon as decoration, high-saturation violet-cyan gradients, cinematic key lighting, volumetric god rays, hard rim light, 3D render feel, over-sharpening, AI smoothing, commercial poster layout, large display headlines, logos, watermarks, floating overlay typography, glitch or scanline text effects, soft diffuse lettering halos, rounded or script letterforms, a flat wash in which every light shares one identical hue, traffic signals or car lights repainted into the governing hue, invented floating colored glows with no physical source, a counter-field that grows its own visible fixtures or beams, the two hues meeting at a hard edge or splitting the frame into halves, off-hue points enlarged into fields, a third hue family, painted concept-art rendering, matte-painting sci-fi interiors, exposed pipework and cable tangles as decoration, invented megastructures, crowds of indistinct figures filling the midground, illegible garbled signage text, halos or bloom on individual windows, windows bright enough to rival the anchor emitters, windows casting visible light onto walls or ground, perfectly uniform fully-lit window grids, dead pure-black buildings in a wide night frame, raising the anchor-emitter count to fake density, clear transparent night air, pure black sky, visible stars or a clean moon, crushed pure-black shadow, uniform halo size at every distance, full contrast retained into the far distance, haze rendered as clouds, plumes, drifting smoke, or a fog bank, micro-text that glows or blooms, micro-text carrying readable words in any language, micro-text laid over the subject or a reflective surface, crisp vector-sharp overlay type, any large readable headline set into the image, boxes or frames marking the title reserve, placeholder lettering in the reserve, and a reserve lightened or vignetted to advertise itself.
+Avoid dense neon signage filling the frame, cyan-and-magenta twin-hue clash, stacked signboards forming a wall of text, ultra-wide low-angle street perspective, a human whose clothing or gesture is legible, perfectly symmetrical mirrored reflection, a large central silhouette, skyline panorama backdrops, identifiable landmark composition, clear atmosphere-free night sky, portrait-photography logic where a person is the subject, glowing props, LED masks, handheld light sources, posed stances, wide-aperture background blur, cybernetic limbs, mechanical implants, flying vehicles, holographic projections, katakana neon as decoration, high-saturation violet-cyan gradients, cinematic key lighting, volumetric god rays, hard rim light, 3D render feel, over-sharpening, AI smoothing, commercial poster layout, large display headlines, logos, watermarks, floating overlay typography, glitch or scanline text effects, soft diffuse lettering halos, rounded or script letterforms, a flat wash in which every light shares one identical hue, traffic signals or car lights repainted into the governing hue, invented floating colored glows with no physical source, a counter-field that grows its own visible fixtures or beams, the two hues meeting at a hard edge or splitting the frame into halves, off-hue points enlarged into fields, a third hue family, painted concept-art rendering, matte-painting sci-fi interiors, exposed pipework and cable tangles as decoration, invented megastructures, crowds of indistinct figures filling the midground, illegible garbled signage text, halos or bloom on individual windows, windows bright enough to rival the anchor emitters, windows casting visible light onto walls or ground, perfectly uniform fully-lit window grids, dead pure-black buildings in a wide night frame, raising the anchor-emitter count to fake density, clear transparent night air, pure black sky, visible stars or a clean moon, crushed pure-black shadow, uniform halo size at every distance, full contrast retained into the far distance, haze rendered as clouds, plumes, drifting smoke, or a fog bank, micro-text that glows or blooms, micro-text carrying readable words in any language, micro-text laid over the subject or a reflective surface, crisp vector-sharp overlay type, any large readable headline set into the image, boxes or frames marking the title region, placeholder lettering under `reserve`, a region lightened or vignetted to advertise itself, glowing or neon-tube titles, titles with outer glow or bloom, title reflections in wet ground, gradient or two-colour title fills, rounded or humanist title letterforms, script or handwritten titles, CJK characters in the title, titles longer than three words, three or more title lines, and chromatic offset applied to more than one edge.
 
 ## Output Format 输出格式
 
@@ -445,7 +486,11 @@ Before returning, verify:
 - Is the viewing order light and weather first, subject second, human third?
 - Does the reflection cover 35%-50% of the lower frame without being a symmetrical mirror?
 - Does the text sit on a named physical carrier rather than floating?
-- If a title reserve was requested: is the region genuinely empty of micro-text, emitters, edges, and reflections?
+- Under `render`: is the wording exactly right, English, uppercase, three words or fewer?
+- Under `render`: is the title solid and completely unlit, with no glow, halo, or reflection?
+- Under `render`: do the letterforms show monolinear strokes, squared terminals, angular counters, and at least one interrupted stroke?
+- Under `render`: does the cap height sit in the 6%-12% band and read at thumbnail scale?
+- Is the title region genuinely clear of micro-text, emitters, edges, and reflections?
 - Is the reserve unmarked — no box, frame, lighter patch, or placeholder lettering?
 - Is the reserve dark enough that light type composited on top would read?
 - If micro-text is present: is it completely unlit, with no glow, halo, or bleed?
