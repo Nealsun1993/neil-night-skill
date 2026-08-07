@@ -3,7 +3,7 @@ name: neil-monochrome-night-v0-1
 description: "Restyle a user-supplied night or low-light photograph into a 9:16 night scene built on one complementary pair (amber against teal-green, red against cyan-blue, warm white against petrol blue, magenta against cool green) where the warm half emits from every real light source and the cool half fills sky, fog, and unlit distance as ambient air, the two visibly mixing on wet ground. Visible weather fills the frame, any human is a silhouette under 10% of frame height, one or two truthful off-hue points keep their real color, and a sharp condensed neon sign sits on a physical carrier. Emitter count and shadow share scale with the scene, and at street or city scale a field of small haloless lit windows gives the architecture mass. The air is deliberately dirty: a haze film across the frame, a glowing light-polluted sky that is never black, lifted blacks with no crushed shadow, contrast dying with distance, and halos widening toward the background. Use when the user supplies a night photo and wants complementary color tension and polluted-city atmosphere with photographic realism, rather than dense neon signage, clear night air, or painted concept art."
 ---
 
-# neil-monochrome-night v0.6
+# neil-monochrome-night v0.7
 
 Restyle a supplied night photograph. Preserve the signature **脏空气、暖光冷场、补色对抗、湿地融合、窗光成体、人物极小**:
 
@@ -76,8 +76,9 @@ Resolve these fields in order. Compile only what becomes pixels.
 9. **Reflection:** surface, extent, and how faithfully it mirrors.
 10. **Neon text:** carrier, lettering form, exact wording, hue, size, placement, and its reflection.
 11. **Micro-text texture:** whether present, block count, placement in the dark field, value, and that it neither emits nor reads.
-12. **Scene fidelity:** what geometry must remain recognizable.
-13. **Mood and hard avoids.**
+12. **Title reserve:** position, size share, and that it stays completely empty and unmarked.
+13. **Scene fidelity:** what geometry must remain recognizable.
+14. **Mood and hard avoids.**
 
 ## Light Layering Engine 光源分层引擎
 
@@ -266,6 +267,22 @@ Rules:
 
 **Titles are out of scope.** Any large readable headline belongs in an editor, set in a real typeface, composited afterwards. This layer exists precisely because illegibility is acceptable here and unacceptable there.
 
+## Title Reserve 标题留位
+
+The image is a base plate. A real headline gets set in a real typeface and composited later, so the generation must hand over a clean place to put it.
+
+**Reserve one rectangular region and keep it genuinely empty.**
+
+- **Size:** 18%-28% of the frame.
+- **Position:** upper band, lower band, or one side column. Choose from the Variation Engine.
+- **Contents:** nothing. No micro-text, no emitter, no building edge, no reflection, no weather particle dense enough to read as detail. Haze, the skyglow gradient, and the lifted black point continue through it undisturbed — those are the field, not content.
+- **Value:** it must stay dark enough that light type will read on top. Keep it inside the shadow budget and away from any halo.
+- **Do not mark it.** No box, no frame, no placeholder lettering, no lighter patch showing where it is. A viewer should read it as ordinary empty night, not as a slot.
+
+The reserve is not negative space for its own sake. It is a handover to the next tool.
+
+**When the user says they want no title**, drop this section and let the composition use the whole frame.
+
 ## Variation Engine 变化引擎
 
 Choose one option per axis before compiling. If recent outputs repeat a combination, change at least two axes.
@@ -288,6 +305,7 @@ Choose one option per axis before compiling. If recent outputs repeat a combinat
 | subject | street depth / single object / building facade / vehicle / tree |
 | text carrier | side-mounted sign / light box / window interior / wall projection / reflection only |
 | micro-text | none / one Latin parameter block / Latin block plus one CJK column |
+| title reserve | upper band / lower band / left column / right column / none |
 
 **Compatibility rules**
 
@@ -302,6 +320,7 @@ Choose one option per axis before compiling. If recent outputs repeat a combinat
 - `shadow only` cannot pair with `ground-level macro`.
 - `text carrier: reflection only` cannot pair with `reflective surface: none`.
 - `micro-text` other than `none` requires a dark field large enough to hold it without touching the subject or any emitter.
+- `title reserve` and `micro-text` must not occupy the same region; if the dark field only fits one, the reserve wins.
 
 ## Prompt Shape 提示词结构
 
@@ -310,7 +329,7 @@ Write the final prompt as five compact paragraphs:
 1. **Canvas, scale, and light architecture:** 9:16 vertical, the scene scale, the complementary pair with the emitted hue named exactly, where the ambient counter-field sits, the darkness share, the count and position of the anchor emitters, the window-light field with its density and near-warm to far-cool gradient, the one or two truthful off-hue points named by object and color, and what was extinguished.
 2. **Air:** turbidity level, the sky gradient from cool zenith to hue-contaminated horizon, the lifted black point with no pure black anywhere, contrast falling off with distance, and halos growing from tight in the foreground to merged and diffuse in the distance.
 3. **Scene fidelity:** the source subject, spatial invariants, viewpoint, and what remains recognizable.
-4. **Medium, human, reflection, text, and blend:** medium type and density with its scattering behavior; human scale and silhouette treatment; reflective surface, extent, and its broken quality; text carrier, exact wording, hue, lettering form, size, and its reflection; the micro-text texture blocks with their placement, value, and the statement that they neither glow nor read; at least one blend zone described concretely.
+4. **Medium, human, reflection, text, and blend:** medium type and density with its scattering behavior; human scale and silhouette treatment; reflective surface, extent, and its broken quality; text carrier, exact wording, hue, lettering form, size, and its reflection; the micro-text texture blocks with their placement, value, and the statement that they neither glow nor read; the title reserve with its position, size share, and the instruction that it stay completely empty and unmarked; at least one blend zone described concretely.
 5. **Mood and hard avoids.**
 
 Use decisive language. State what must go dark as clearly as what must be lit, and say explicitly that the air is dirty.
@@ -330,11 +349,12 @@ Use decisive language. State what must go dark as clearly as what must be lit, a
 11. Decide the human treatment and the reflection extent.
 12. Resolve the text carrier, lettering form, wording, and placement.
 13. Decide the micro-text texture: present or not, how many blocks, and where in the dark field they sit.
-14. Compile the five-paragraph prompt.
-15. Generate with the supplied photo as reference.
-16. Inspect at full and thumbnail scale against the Quality Gate.
-17. Regenerate at most once with a targeted correction.
-18. Return the image and one brief rationale.
+14. Place the title reserve and confirm nothing else occupies it.
+15. Compile the five-paragraph prompt.
+16. Generate with the supplied photo as reference.
+17. Inspect at full and thumbnail scale against the Quality Gate.
+18. Regenerate at most once with a targeted correction.
+19. Return the image and one brief rationale.
 
 ## Targeted Correction 定向修正
 
@@ -346,6 +366,9 @@ Regenerate at most once, correcting only the observed failure:
 - **Two flat color blocks:** the hues met at a hard edge or split the frame in half. Name the blend zone and describe the transition on the wet ground concretely.
 - **Off-hue point missing:** name the specific object that should carry it and where it sits.
 - **Off-hue point too large:** shrink it toward a point and reduce its halo; it is a counterpoint, not a third field.
+- **Reserve got filled:** name the region again and list what must leave it — micro-text, emitters, building edges, reflections.
+- **Reserve got marked:** remove the box, frame, patch, or placeholder lettering; the region must read as ordinary empty night.
+- **Reserve too bright for type:** deepen it into the shadow budget and pull any halo away from its edge.
 - **Micro-text glowing:** restate it as unlit surface marks with no halo, bloom, or bleed.
 - **Micro-text legible:** restate that letterforms are marks, not words, and that no spelling should be attempted.
 - **Micro-text over the subject:** move both blocks fully into the dark field.
@@ -372,7 +395,7 @@ Regenerate at most once, correcting only the observed failure:
 
 ## Hard Avoids 负面约束
 
-Avoid dense neon signage filling the frame, cyan-and-magenta twin-hue clash, stacked signboards forming a wall of text, ultra-wide low-angle street perspective, a human whose clothing or gesture is legible, perfectly symmetrical mirrored reflection, a large central silhouette, skyline panorama backdrops, identifiable landmark composition, clear atmosphere-free night sky, portrait-photography logic where a person is the subject, glowing props, LED masks, handheld light sources, posed stances, wide-aperture background blur, cybernetic limbs, mechanical implants, flying vehicles, holographic projections, katakana neon as decoration, high-saturation violet-cyan gradients, cinematic key lighting, volumetric god rays, hard rim light, 3D render feel, over-sharpening, AI smoothing, commercial poster layout, large display headlines, logos, watermarks, floating overlay typography, glitch or scanline text effects, soft diffuse lettering halos, rounded or script letterforms, a flat wash in which every light shares one identical hue, traffic signals or car lights repainted into the governing hue, invented floating colored glows with no physical source, a counter-field that grows its own visible fixtures or beams, the two hues meeting at a hard edge or splitting the frame into halves, off-hue points enlarged into fields, a third hue family, painted concept-art rendering, matte-painting sci-fi interiors, exposed pipework and cable tangles as decoration, invented megastructures, crowds of indistinct figures filling the midground, illegible garbled signage text, halos or bloom on individual windows, windows bright enough to rival the anchor emitters, windows casting visible light onto walls or ground, perfectly uniform fully-lit window grids, dead pure-black buildings in a wide night frame, raising the anchor-emitter count to fake density, clear transparent night air, pure black sky, visible stars or a clean moon, crushed pure-black shadow, uniform halo size at every distance, full contrast retained into the far distance, haze rendered as clouds, plumes, drifting smoke, or a fog bank, micro-text that glows or blooms, micro-text carrying readable words in any language, micro-text laid over the subject or a reflective surface, crisp vector-sharp overlay type, and any large readable headline set into the image.
+Avoid dense neon signage filling the frame, cyan-and-magenta twin-hue clash, stacked signboards forming a wall of text, ultra-wide low-angle street perspective, a human whose clothing or gesture is legible, perfectly symmetrical mirrored reflection, a large central silhouette, skyline panorama backdrops, identifiable landmark composition, clear atmosphere-free night sky, portrait-photography logic where a person is the subject, glowing props, LED masks, handheld light sources, posed stances, wide-aperture background blur, cybernetic limbs, mechanical implants, flying vehicles, holographic projections, katakana neon as decoration, high-saturation violet-cyan gradients, cinematic key lighting, volumetric god rays, hard rim light, 3D render feel, over-sharpening, AI smoothing, commercial poster layout, large display headlines, logos, watermarks, floating overlay typography, glitch or scanline text effects, soft diffuse lettering halos, rounded or script letterforms, a flat wash in which every light shares one identical hue, traffic signals or car lights repainted into the governing hue, invented floating colored glows with no physical source, a counter-field that grows its own visible fixtures or beams, the two hues meeting at a hard edge or splitting the frame into halves, off-hue points enlarged into fields, a third hue family, painted concept-art rendering, matte-painting sci-fi interiors, exposed pipework and cable tangles as decoration, invented megastructures, crowds of indistinct figures filling the midground, illegible garbled signage text, halos or bloom on individual windows, windows bright enough to rival the anchor emitters, windows casting visible light onto walls or ground, perfectly uniform fully-lit window grids, dead pure-black buildings in a wide night frame, raising the anchor-emitter count to fake density, clear transparent night air, pure black sky, visible stars or a clean moon, crushed pure-black shadow, uniform halo size at every distance, full contrast retained into the far distance, haze rendered as clouds, plumes, drifting smoke, or a fog bank, micro-text that glows or blooms, micro-text carrying readable words in any language, micro-text laid over the subject or a reflective surface, crisp vector-sharp overlay type, any large readable headline set into the image, boxes or frames marking the title reserve, placeholder lettering in the reserve, and a reserve lightened or vignetted to advertise itself.
 
 ## Output Format 输出格式
 
@@ -422,6 +445,9 @@ Before returning, verify:
 - Is the viewing order light and weather first, subject second, human third?
 - Does the reflection cover 35%-50% of the lower frame without being a symmetrical mirror?
 - Does the text sit on a named physical carrier rather than floating?
+- If a title reserve was requested: is the region genuinely empty of micro-text, emitters, edges, and reflections?
+- Is the reserve unmarked — no box, frame, lighter patch, or placeholder lettering?
+- Is the reserve dark enough that light type composited on top would read?
 - If micro-text is present: is it completely unlit, with no glow, halo, or bleed?
 - If micro-text is present: is it genuinely unreadable, and confined to the dark field away from subject and emitters?
 - Would switching the micro-text off change only texture, never composition or eye path?
