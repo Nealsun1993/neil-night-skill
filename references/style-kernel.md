@@ -5,8 +5,8 @@ Use this reference to make scene-specific decisions. Do not paste every line int
 ## Contents
 
 - Identity sentence and stable signature
-- Color architecture, physical carriers, and scene-scaled light budget
-- Air, weather-variation, and composition engines
+- Color architecture, physical carriers, and scene-scaled anchor-emitter budget
+- Air, weather-variation, composition, and visual-weight engines
 - Reconstruction limits and color-bridge engine
 - Failure directions and visual acceptance
 
@@ -22,6 +22,7 @@ Every complete result needs:
 
 - a full-bleed 9:16 environment-led composition;
 - two to four recognizable location-identity anchors;
+- a declared visual-weight target, defaulting to `light` with a large quiet field and few competing events;
 - broad colored industrial haze, light-polluted sky, or unlit environmental material;
 - a smaller family of concentrated practical emitters;
 - deep but structured darkness;
@@ -49,9 +50,9 @@ The relationship matters more than the exact hue.
 - Preserve identifiable chroma in both families. Restrain the emitted family through small area, limited count, and surrounding darkness—not through words such as muted, pale, pastel, or desaturated.
 - Keep a clearly readable counter-field core across roughly 25%–35% of the frame; lower-contrast color contamination may extend beyond that core. The counter-field stays darker and softer than the emitted family. Opposition comes from hue distance and source distribution, not equal brightness or a darker global exposure.
 - At thumbnail scale, aim for the selected pair to own nearly all clearly chromatic visual weight. Use 85% as a directional composition gate, not literal pixel segmentation; neutral charcoal, gray, black, and small warm-white exposure anchors do not need recoloring.
-- Keep the ambient family visually broader than the emitted family. The emitted family's effective luminous system should read across roughly 10% of the frame, with 8%–12% as the normal visual acceptance range. Count compact source cores plus only directly traceable local bloom, atmospheric spill, facade or foliage response, water, glass, or broken reflection. This is a visual estimate, not pixel segmentation and not a demand that literal sign, lamp, or window hardware occupy 10%. The same spatial rule applies to warm-white/petrol-blue pairs; judge luminous salience rather than demanding saturation from warm white.
+- Keep the ambient family visually broader than the emitted family. The **emitted-family footprint** should cover roughly 10% of the frame, with 8%–12% as the normal visual acceptance range. Count compact source cores plus only directly traceable local bloom, atmospheric spill, facade or foliage response, water, glass, or broken reflection. This is a visual estimate, not pixel segmentation and not a demand that literal sign, lamp, or window hardware occupy 10%. The same spatial rule applies to warm-white/petrol-blue pairs; judge luminous salience rather than demanding saturation from warm white.
 - Give the emitted family a compact source cluster and at least one spatially separated, physically traceable response. When the scene offers two natural carriers or depth zones, use both. A source-aligned wet reflection, atmospheric spill, facade response, or sparse structural window cluster may count; an unrelated colored patch may not.
-- Existing low-chroma path and street lamps are neutral exposure anchors, not members of a red, magenta, or amber emitted-family quota. During a chromatic-pair adjustment, preserve their baseline position, count, hue, and source-core intensity unless the user explicitly targets them. Their halos and reflection pools may adapt only as required by the selected haze and surface state, while preserving the original relative light hierarchy. For a warm-white/petrol-blue pair, name the specific warm-white practicals that belong to the emitted family; keep all other neutral lamps locked. Do not recolor or brighten unrelated practicals to manufacture conflict.
+- Existing low-chroma path and street lamps are neutral exposure references, not members of a red, magenta, or amber emitted-family quota. During a chromatic-pair adjustment, preserve their baseline position, count, hue, and source-core intensity unless the user explicitly targets them. Their halos and reflection pools may adapt only as required by the selected haze and surface state, while preserving the original relative light hierarchy. For a warm-white/petrol-blue pair, name the specific warm-white practicals that belong to the emitted family; keep all other neutral lamps locked. Do not recolor or brighten unrelated practicals to manufacture conflict.
 - Build stronger primary-color conflict through the smallest plausible extension of source-linked spill, reflection, atmospheric scatter, or structural light until the emitted system reaches the roughly 10% visual target. Preserve environmental exposure and black point in the upper, middle, and lower fields separately; a brighter sky may not compensate for a darkened scene or ground. Stop before the response becomes a continuous wash. Do not substitute a global saturation increase.
 - Keep charcoal, black, gray, and truthful material color between them. Do not make an equal-area two-color split or recolor every object.
 - One or two small truthful off-hue lights may survive, but keep them below 5% of the frame so they never become a third field.
@@ -63,7 +64,7 @@ Do not leave the counter-field only in airborne haze. Name at least two physical
 
 Do not solve a missing low carrier by inventing a cool LED strip or outlining architecture. Instead, extend the ambient hue through an existing unlit surface, dry or wet material, glass, water, foliage, or distance haze; if none exists, rebuild a plausible matte or reflective surface within the source topology and selected weather mode.
 
-### Scene-scaled light budget
+### Scene-scaled anchor-emitter budget
 
 Set scene scale before adding light. Count concentrated anchor emitters separately from structural window light.
 
@@ -73,9 +74,8 @@ Set scene scale before adding light. Count concentrated anchor emitters separate
 | street or residential landscape | 3–8 | sparse or half-lit, about 10%–25% of visible facade area |
 | city or skyline | 3–8 | sparse to dense with dark gaps, about 15%–40% of visible facade area |
 
-- For an ordinary reconstruction, use the scene-scale table without an automatic percentage increase. When the user explicitly asks for about 10% more light impact, define the supplied or user-approved edit target as the baseline and increase aggregate visible luminous-point count/coverage by roughly that amount; never interpret it as 10% of the whole frame. When raw source count is too small for meaningful percentage arithmetic, make the smallest plausible non-anchor addition and judge the aggregate apparent coverage rather than forcing an exact count.
-- The relative light-density rule above concerns how many luminous points are present. It does not replace the separate color-architecture target in which the selected emitted family and its traceable response form an effective footprint around 10% of the frame.
-- Add source density through existing architectural slots or sparse windows. Continue an established neutral lamp sequence only when the user explicitly targets that sequence; otherwise exclude the registered neutral path/street lamps. Keep environmental exposure, black point, haze luminance, and existing lamp core intensity unchanged.
+- Use the scene-scale table and favor its lower useful end for a `light` target. **Anchor-emitter budget** means the count of emphasized concentrated emitters in the selected light architecture; the active phrase counts as one. Structural windows and registered neutral practicals sit outside this budget unless a neutral practical is explicitly selected as an emitter, so total visible source-point count may exceed the range. **Emitted-family footprint** means the visible area of the selected emitted family plus its directly traceable response. Keep the count and area terms distinct.
+- Place non-anchor structural light only in existing architectural slots or sparse windows. Continue an established neutral lamp sequence only when the user explicitly targets that sequence; otherwise exclude the registered neutral path/street lamps. Keep environmental exposure, black point, haze luminance, and existing lamp core intensity unchanged.
 - Keep the brightest single emitting region below 15% of the frame. The phrase counts as one anchor emitter.
 - Structural windows are midtone building texture, not anchor lights: crisp small rectangles, many dark gaps, no individual halo, no beam, and no broad cast light. Near windows may read slightly warmer; distant windows become smaller, softer, and closer to the counter-field hue.
 
@@ -124,6 +124,17 @@ Scene tendencies:
 - **Residential landscape:** tree masses and towers frame a path; a distant sign may become the emitter.
 - **Intimate interior:** foreground counter and ceiling/glass form large dark planes; reduce people to a few silhouettes.
 
+## Visual-weight engine
+
+Treat **visual weight** as a controllable scene variable, not as exposure. Declare one target in the Reconstruction Card: `light`, `balanced`, or `dense`. Default to `light`; use `balanced` or `dense` only when the user requests it or source identity would otherwise be damaged.
+
+- A light frame keeps roughly 40% or more as a quiet field with few distinct objects, signs, or high-frequency events. The field may still carry hue, haze, grain, water, ceiling, road, counter, foliage mass, or a gentle gradient; quiet does not mean empty black.
+- Use the lower useful end of the scene-scale anchor-emitter budget, one clear hierarchy, compact emitters, and broken source-linked responses rather than many equal competing accents.
+- A balanced frame may retain more identity-critical objects, windows, or material cues while preserving a substantial quiet field and one dominant hierarchy. A dense frame may retain source-defining urban or interior density, but only when declared; equal-emphasis clutter and continuous response still fail.
+- Simplify disposable people, vehicles, furniture, signs, windows, plants, and foreground clutter. Render enough material cues to remain photographic, but do not distribute exhaustive texture or micro-detail across every surface.
+- A frame exceeds its visual-weight target when objects and textures overfill the intended quiet field, emitters are unnecessarily dispersed, several non-identity anchors compete equally, reflections or spill become continuous, or every material demands attention.
+- Correct excess weight by subtraction in this order: remove disposable objects, enlarge the quiet field, reduce nonessential anchor emitters to the scene-scale anchor-emitter budget, demote non-identity equal-emphasis focal points, break continuous spill or reflections into sparse source-linked responses, then simplify distributed material detail. Preserve identity anchors, the complementary pair and its low bridge, at least one separated emitted response, industrial haze/light pollution, registered neutral practicals, and upper/middle/lower exposure. Do not add style rules, darken the frame, remove the phrase, or erase the required color bridge.
+
 ## Reconstruction limits
 
 Preserve location DNA, not incidental inventory.
@@ -157,9 +168,10 @@ Reject these outcomes:
 9. A muted low-chroma pair whose two families cannot be distinguished at thumbnail size, even if their nominal hues are present.
 10. Flat low-impact lighting caused by too few plausible sources, or an attempted fix that darkens any major upper, middle, or lower field, boosts existing lamp intensity, raises global saturation, clips lights, or crushes the atmospheric shadow field instead of extending restrained source-linked light and material response.
 11. Structural windows that become highlight emitters, bloom individually, cast broad light, form a uniform full grid, or exceed the scene-scale facade range.
-12. An automatic 10% light-density increase with no user request or named baseline, percentage arithmetic applied to frame area rather than aggregate visible luminous-point count/coverage, or confusion between that relative light-count rule and the emitted color family's roughly 10% effective visual footprint.
-13. Painted concept-art texture, plastic 3D materials, synthetic HDR, or over-sharpened game-scene finish.
+12. Anchor-emitter budget confused with emitted-family footprint, such as satisfying a count budget by expanding bloom into a wash or satisfying an area target by scattering unrelated lamps.
+13. A frame that exceeds its declared visual-weight target; for a `light` target, this includes no large quiet field, dense disposable clutter, dispersed equal-emphasis lights, continuous response everywhere, or exhaustive micro-detail across every material.
+14. Painted concept-art texture, plastic 3D materials, synthetic HDR, or over-sharpened game-scene finish.
 
 ## Visual acceptance
 
-At thumbnail size, read: vertical environment, broad light-polluted outdoor haze or humid interior depth, a chromatically distinct concentrated warm/red light with at least one separate physical echo, a strong lower-field color bridge, and—when active—one short phrase. The selected pair should own nearly all obvious chromatic visual weight while neutral structure remains intact; the emitted luminous system should visually approach 10% of the frame through compact sources plus traceable response, remaining more than a single colored corner but less than a second broad environmental wash. Practical lamps outside the selected pair must retain their baseline identity and relative hierarchy rather than being recruited into the conflict. At full size, recognize the chosen source anchors and trace important glows to plausible carriers. In wet, water, or condensation modes, also trace broken reflections and distinguish residual wetness from falling rain; in dry mode, verify the named non-reflective carriers instead. Confirm the selected weather and text modes and photographic material irregularity.
+At thumbnail size, read: a vertical environment whose density matches the declared visual-weight target, broad light-polluted outdoor haze or humid interior depth, a chromatically distinct concentrated warm/red light with at least one separate physical echo, a strong lower-field color bridge, and—when active—one short phrase. A `light` target also requires a large quiet field. The selected pair should own nearly all obvious chromatic visual weight while neutral structure remains intact; the emitted-family footprint should approach 10% of the frame through compact sources plus traceable response, remaining more than a single colored corner but less than a second broad environmental wash. Practical lamps outside the selected pair must retain their baseline identity and relative hierarchy rather than being recruited into the conflict. At full size, recognize the chosen source anchors and trace important glows to plausible carriers. In wet, water, or condensation modes, also trace broken reflections and distinguish residual wetness from falling rain; in dry mode, verify the named non-reflective carriers instead. Confirm the selected weather and text modes, a target-appropriate material-detail load, and photographic material irregularity.
