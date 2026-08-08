@@ -40,7 +40,7 @@ Choose one relationship per image:
 | sodium amber or warm yellow | deep teal-green | harbor, retail exterior, calm water, warm storefront |
 | signal red | cold cyan-blue | street, intersection, residential exterior |
 | warm white | petrol blue | mixed practical lighting, road, architectural exterior |
-| magenta-pink | cool green or blue-green | bar, wet glass, interior night |
+| magenta-pink | polluted cool green or blue-green | bar, wet glass, interior night |
 
 The relationship matters more than the exact hue.
 
@@ -48,6 +48,11 @@ The relationship matters more than the exact hue.
 - The **emitted family is concentrated and brighter**: signs, lamps, storefronts, windows, traffic lights, or a few plausible added practicals.
 - Preserve identifiable chroma in both families. Restrain the emitted family through small area, limited count, and surrounding darkness—not through words such as muted, pale, pastel, or desaturated.
 - Keep a clearly readable counter-field core across roughly 25%–35% of the frame; lower-contrast color contamination may extend beyond that core. The counter-field stays darker and softer than the emitted family. Opposition comes from hue distance and source distribution, not equal brightness or a darker global exposure.
+- At thumbnail scale, aim for the selected pair to own nearly all clearly chromatic visual weight. Use 85% as a directional composition gate, not literal pixel segmentation; neutral charcoal, gray, black, and small warm-white exposure anchors do not need recoloring.
+- Keep the ambient family visually broader than the emitted family. The emitted family's effective luminous system should read across roughly 10% of the frame, with 8%–12% as the normal visual acceptance range. Count compact source cores plus only directly traceable local bloom, atmospheric spill, facade or foliage response, water, glass, or broken reflection. This is a visual estimate, not pixel segmentation and not a demand that literal sign, lamp, or window hardware occupy 10%. The same spatial rule applies to warm-white/petrol-blue pairs; judge luminous salience rather than demanding saturation from warm white.
+- Give the emitted family a compact source cluster and at least one spatially separated, physically traceable response. When the scene offers two natural carriers or depth zones, use both. A source-aligned wet reflection, atmospheric spill, facade response, or sparse structural window cluster may count; an unrelated colored patch may not.
+- Existing low-chroma path and street lamps are neutral exposure anchors, not members of a red, magenta, or amber emitted-family quota. During a chromatic-pair adjustment, preserve their baseline position, count, hue, and source-core intensity unless the user explicitly targets them. Their halos and reflection pools may adapt only as required by the selected haze and surface state, while preserving the original relative light hierarchy. For a warm-white/petrol-blue pair, name the specific warm-white practicals that belong to the emitted family; keep all other neutral lamps locked. Do not recolor or brighten unrelated practicals to manufacture conflict.
+- Build stronger primary-color conflict through the smallest plausible extension of source-linked spill, reflection, atmospheric scatter, or structural light until the emitted system reaches the roughly 10% visual target. Preserve environmental exposure and black point in the upper, middle, and lower fields separately; a brighter sky may not compensate for a darkened scene or ground. Stop before the response becomes a continuous wash. Do not substitute a global saturation increase.
 - Keep charcoal, black, gray, and truthful material color between them. Do not make an equal-area two-color split or recolor every object.
 - One or two small truthful off-hue lights may survive, but keep them below 5% of the frame so they never become a third field.
 - The phrase uses the emitted family, not the counter-field hue.
@@ -69,7 +74,8 @@ Set scene scale before adding light. Count concentrated anchor emitters separate
 | city or skyline | 3–8 | sparse to dense with dark gaps, about 15%–40% of visible facade area |
 
 - For an ordinary reconstruction, use the scene-scale table without an automatic percentage increase. When the user explicitly asks for about 10% more light impact, define the supplied or user-approved edit target as the baseline and increase aggregate visible luminous-point count/coverage by roughly that amount; never interpret it as 10% of the whole frame. When raw source count is too small for meaningful percentage arithmetic, make the smallest plausible non-anchor addition and judge the aggregate apparent coverage rather than forcing an exact count.
-- Add source density through existing architectural slots, sparse windows, or continuation of an established lamp sequence. Keep environmental exposure, black point, haze luminance, and existing lamp intensity unchanged.
+- The relative light-density rule above concerns how many luminous points are present. It does not replace the separate color-architecture target in which the selected emitted family and its traceable response form an effective footprint around 10% of the frame.
+- Add source density through existing architectural slots or sparse windows. Continue an established neutral lamp sequence only when the user explicitly targets that sequence; otherwise exclude the registered neutral path/street lamps. Keep environmental exposure, black point, haze luminance, and existing lamp core intensity unchanged.
 - Keep the brightest single emitting region below 15% of the frame. The phrase counts as one anchor emitter.
 - Structural windows are midtone building texture, not anchor lights: crisp small rectangles, many dark gaps, no individual halo, no beam, and no broad cast light. Near windows may read slightly warmer; distant windows become smaller, softer, and closer to the counter-field hue.
 
@@ -143,17 +149,17 @@ Reject these outcomes:
 1. A subtle source-faithful grade with the original aspect ratio.
 2. Clean transparent air, a pure-black visible sky, a featureless black interior depth, or no visible industrial haze/light pollution.
 3. Cool color restricted to sky while the ground and architecture remain single-hued.
-4. A full-frame red/cyan filter with no physical carriers or neutral structure.
+4. A full-frame red/cyan filter with no physical carriers or neutral structure, or an emitted family trapped in one isolated corner with no traceable response elsewhere.
 5. Pure-black visible sky, featureless black interior depth, crushed shadows, or identical halo sizes at every depth.
 6. Dense neon signage, invented technology, a hero character, or a different location.
 7. Falling rain applied mechanically to every scene, a post-rain mode that still looks clean and dry, mirror-wet surfaces, forced puddles in dry mode, or reflections that do not correspond to a light source.
 8. Missing, floating, illegible, or non-emissive phrase when text is active, or any new phrase when the user opted out.
 9. A muted low-chroma pair whose two families cannot be distinguished at thumbnail size, even if their nominal hues are present.
-10. Flat low-impact lighting caused by too few plausible sources, or an attempted fix that darkens the environment, boosts existing lamp intensity, clips lights, or crushes the atmospheric shadow field instead of adding restrained structural light.
+10. Flat low-impact lighting caused by too few plausible sources, or an attempted fix that darkens any major upper, middle, or lower field, boosts existing lamp intensity, raises global saturation, clips lights, or crushes the atmospheric shadow field instead of extending restrained source-linked light and material response.
 11. Structural windows that become highlight emitters, bloom individually, cast broad light, form a uniform full grid, or exceed the scene-scale facade range.
-12. An automatic 10% light increase with no user request or named baseline, or percentage arithmetic applied to frame area rather than aggregate visible luminous-point count/coverage.
+12. An automatic 10% light-density increase with no user request or named baseline, percentage arithmetic applied to frame area rather than aggregate visible luminous-point count/coverage, or confusion between that relative light-count rule and the emitted color family's roughly 10% effective visual footprint.
 13. Painted concept-art texture, plastic 3D materials, synthetic HDR, or over-sharpened game-scene finish.
 
 ## Visual acceptance
 
-At thumbnail size, read: vertical environment, broad light-polluted outdoor haze or humid interior depth, a chromatically distinct concentrated warm/red light, a strong lower-field color bridge, and—when active—one short phrase. At full size, recognize the chosen source anchors and trace important glows to plausible carriers. In wet, water, or condensation modes, also trace broken reflections and distinguish residual wetness from falling rain; in dry mode, verify the named non-reflective carriers instead. Confirm the selected weather and text modes and photographic material irregularity.
+At thumbnail size, read: vertical environment, broad light-polluted outdoor haze or humid interior depth, a chromatically distinct concentrated warm/red light with at least one separate physical echo, a strong lower-field color bridge, and—when active—one short phrase. The selected pair should own nearly all obvious chromatic visual weight while neutral structure remains intact; the emitted luminous system should visually approach 10% of the frame through compact sources plus traceable response, remaining more than a single colored corner but less than a second broad environmental wash. Practical lamps outside the selected pair must retain their baseline identity and relative hierarchy rather than being recruited into the conflict. At full size, recognize the chosen source anchors and trace important glows to plausible carriers. In wet, water, or condensation modes, also trace broken reflections and distinguish residual wetness from falling rain; in dry mode, verify the named non-reflective carriers instead. Confirm the selected weather and text modes and photographic material irregularity.
