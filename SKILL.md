@@ -3,7 +3,7 @@ name: neil-monochrome-night-v0-1
 description: "Restyle a supplied night or low-light photograph into a 9:16 night scene built on one complementary pair — amber against teal-green, red against cyan-blue, warm white against petrol blue — where the warm half emits from every real light source and the cool half fills sky, fog and unlit distance as ambient air, the two mixing visibly on wet ground. Truthful off-hue lights like traffic signals keep their real colour. The air is deliberately dirty: haze, a sky that is never black, lifted blacks, contrast dying with distance, halos widening toward the background. Visible weather fills the frame, any human stays a silhouette under 10% of frame height, emitter count scales with the scene, and lit windows give buildings mass at city scale. Optional layers add unreadable micro-text and a short English title. Use when the user supplies a night photo and wants complementary colour tension and polluted-city atmosphere with photographic realism, rather than dense neon signage, clear night air, or painted concept art."
 ---
 
-# neil-monochrome-night v0.8
+# neil-monochrome-night v0.9
 
 Restyle a supplied night photograph. Preserve the signature **脏空气、暖光冷场、补色对抗、湿地融合、窗光成体、人物极小**:
 
@@ -23,7 +23,7 @@ Resolve conflicts in this order:
 
 1. Keep the emitted hue owning every actual light source in the frame.
 2. Keep the air dirty: haze film, glowing sky, lifted blacks, contrast dying with distance. Clean air fails the style no matter what else is right.
-3. Keep the complementary counter-field ambient: no visible source, no beam, darker and lower in contrast than the emitters.
+3. Keep the complementary counter-field ambient — no visible source, no beam, darker than the emitters — but landed on named physical surfaces, not floating in sky and haze alone.
 4. Make the two families visibly mix somewhere — the wet ground and the sky gradient.
 5. Preserve the truthful off-hue points at their real color; do not repaint them.
 6. Preserve the darkness budget; do not brighten the frame to reveal detail.
@@ -66,7 +66,7 @@ If the source is a daylight or bright-interior photograph, say so and stop. This
 Resolve these fields in order. Compile only what becomes pixels.
 
 1. **Canvas and scale:** 9:16 vertical unless the user requests 3:4 or 4:5, plus the scene scale — intimate, street, or city.
-2. **Hue architecture:** the complementary pair, which half is emitted and which is the ambient counter-field, the counter-field's extent, the one or two truthful off-hue points, and at least one named blend zone.
+2. **Hue architecture:** the complementary pair, which half is emitted and which is the ambient counter-field, the counter-field's extent, **the named physical surfaces carrying at least half of it with a share for each**, the one or two truthful off-hue points each differing from both halves, and at least one named blend zone.
 3. **Darkness allocation:** which regions go to shadow and how deep, per the scale row.
 4. **Emitter budget:** which anchor lights survive, which are extinguished, which are added.
 5. **Window-light field:** at street and city scale, which facades carry lit windows, their density, and the near-warm to far-cool gradient.
@@ -110,12 +110,26 @@ Fixed complementary pairs. Choose one:
 
 Rules:
 
-- The counter-field occupies roughly **25%-35% of the frame**, concentrated in sky, fog, distance, and unlit structure. It is a field, not a point.
-- In the sky it is not flat. It holds the upper sky and gives way to the emitted hue near the horizon, per the skyglow gradient in the Air Engine. That vertical transition is the largest blend zone in the frame.
+- The counter-field occupies roughly **25%-35% of the frame**. It is a field, not a point.
 - The counter-field is **ambient, not emissive**. It has no visible source, casts no beam, and never becomes a second sign or lamp. If it starts to read as its own light fixture, it has failed.
 - The governing hue still owns the **light sources**: every actual emitter in the frame belongs to it or to Layer 3.
 - Keep the counter-field darker and lower in contrast than the emitted hue. Opposition comes from **hue distance, not equal brightness**.
 - Do not add a third hue family. Neutral blacks and grays remain uncounted.
+
+**Carrier requirement — the counter-field needs somewhere to land.**
+
+Ambient does not mean airborne. A hue that exists only in sky and fog has nothing solid holding it, and it will be swallowed by haze and by the governing hue until the frame collapses to a single family. This is the most common way this layer fails.
+
+- **At least half the counter-field must sit on physical surfaces**, not in the air. Name them explicitly: wet ground outside the lit pools, unlit facade, distant blocks, foliage mass, far window panes, water, parked metal.
+- **Sky and fog together carry no more than half.** They are the easiest regions to fill and the easiest to lose.
+- Name the carrier surfaces individually in the prompt, with an approximate share for each. "Cool green in the sky and haze" is not enough; "cool green across the unlit right facade, the far blocks, the foliage mass, and the wet paving outside the lamp pools" is.
+- In the sky the counter-field is not flat: it holds the upper sky and gives way to the emitted hue near the horizon, per the skyglow gradient in the Air Engine. That vertical transition is one blend zone, but it must not be the only one.
+
+**Chroma floor — area is not enough.**
+
+- The counter-field must remain **identifiable as a specific hue at thumbnail scale**. If it desaturates into neutral grey it has failed, even at a correct 30% coverage.
+- Meeting the area number while losing the colour is the failure mode this rule exists to catch. Area and chroma are separate requirements; satisfy both.
+- Nothing in the Air Engine may reduce the counter-field's chroma. Haze lowers contrast and lifts blacks; it does not drain colour.
 
 ### Layer 3 — Truthful off-hue points 真实异色点
 
@@ -349,7 +363,8 @@ Choose one option per axis before compiling. If recent outputs repeat a combinat
 - `blend zone: reflection overlap` requires a reflective surface other than `none`, and is the preferred choice whenever one exists.
 - `all filled block knocked out` requires the text to sit on a light box or solid sign, not a wall projection or reflection-only carrier.
 - `ground-level macro` requires `single object` and `human: none`.
-- `reflective surface: none` requires `night fog` or `falling snow`, or the lower frame reads empty.
+- `reflective surface: none` requires `night fog` or `falling snow`, or the lower frame reads empty. It **also** requires naming a non-sky physical carrier for the counter-field — a large unlit facade, a foliage mass, or a block of distant buildings. Without a reflective surface the counter-field loses its biggest landing area, and sky plus fog alone will not hold it.
+- `turbidity: heavy particulate` cannot pair with a shadow share in the top fifth of its scale row, and never reduces the counter-field's chroma. Heavy haze plus a maxed shadow budget drains the frame to grey.
 - `shadow only` cannot pair with `ground-level macro`.
 - `text carrier: reflection only` cannot pair with `reflective surface: none`.
 - `micro-text` other than `none` requires a dark field large enough to hold it without touching the subject or any emitter.
@@ -361,7 +376,7 @@ Choose one option per axis before compiling. If recent outputs repeat a combinat
 
 Write the final prompt as five compact paragraphs:
 
-1. **Canvas, scale, and light architecture:** 9:16 vertical, the scene scale, the complementary pair with the emitted hue named exactly, where the ambient counter-field sits, the darkness share, the count and position of the anchor emitters, the window-light field with its density and near-warm to far-cool gradient, the one or two truthful off-hue points named by object and color, and what was extinguished.
+1. **Canvas, scale, and light architecture:** 9:16 vertical, the scene scale, the complementary pair with the emitted hue named exactly, where the ambient counter-field sits including the named physical surfaces carrying at least half of it, the darkness share, the count and position of the anchor emitters, the window-light field with its density and near-warm to far-cool gradient, the one or two truthful off-hue points named by object and color, and what was extinguished.
 2. **Air:** turbidity level, the sky gradient from cool zenith to hue-contaminated horizon, the lifted black point with no pure black anywhere, contrast falling off with distance, and halos growing from tight in the foreground to merged and diffuse in the distance.
 3. **Scene fidelity:** the source subject, spatial invariants, viewpoint, and what remains recognizable.
 4. **Medium, human, reflection, text, and blend:** medium type and density with its scattering behavior; human scale and silhouette treatment; reflective surface, extent, and its broken quality; text carrier, exact wording, hue, lettering form, size, and its reflection; the micro-text texture blocks with their placement, value, and the statement that they neither glow nor read; the title layer with its region, mode, and under `render` the exact wording, cap height, full structural letterform description, solid unlit ink, and any chromatic offset; at least one blend zone described concretely.
@@ -397,6 +412,9 @@ Regenerate at most once, correcting only the observed failure:
 
 - **Flat single-color wash:** the counter-field was absorbed into the emitted hue. Name the complementary color and the exact regions it must occupy: sky, fog, unlit distance.
 - **Counter-field turned emissive:** it grew visible fixtures or beams. Restate it as ambient air and unlit surface with no source.
+- **Counter-field airborne only:** it exists in sky and haze but touches no surface. Name specific physical carriers — unlit facade, distant blocks, foliage, wet paving outside the lit pools — with a share for each.
+- **Counter-field desaturated to grey:** it holds its area but lost its hue. Restate the chroma floor: identifiable as a specific colour at thumbnail scale, and haze must not drain it.
+- **Off-hue point collides with the counter-field:** the truthful off-hue light was given a colour close to the ambient half. Replace it with one visibly different from **both** halves of the pair.
 - **Counter-field overpowering:** reduce its brightness and contrast, not its hue. Opposition comes from hue distance, not equal luminance.
 - **Two flat color blocks:** the hues met at a hard edge or split the frame in half. Name the blend zone and describe the transition on the wet ground concretely.
 - **Off-hue point missing:** name the specific object that should carry it and where it sits.
@@ -436,7 +454,7 @@ Regenerate at most once, correcting only the observed failure:
 
 ## Hard Avoids 负面约束
 
-Avoid dense neon signage filling the frame, cyan-and-magenta twin-hue clash, stacked signboards forming a wall of text, ultra-wide low-angle street perspective, a human whose clothing or gesture is legible, perfectly symmetrical mirrored reflection, a large central silhouette, skyline panorama backdrops, identifiable landmark composition, clear atmosphere-free night sky, portrait-photography logic where a person is the subject, glowing props, LED masks, handheld light sources, posed stances, wide-aperture background blur, cybernetic limbs, mechanical implants, flying vehicles, holographic projections, katakana neon as decoration, high-saturation violet-cyan gradients, cinematic key lighting, volumetric god rays, hard rim light, 3D render feel, over-sharpening, AI smoothing, commercial poster layout, large display headlines, logos, watermarks, floating overlay typography, glitch or scanline text effects, soft diffuse lettering halos, rounded or script letterforms, a flat wash in which every light shares one identical hue, traffic signals or car lights repainted into the governing hue, invented floating colored glows with no physical source, a counter-field that grows its own visible fixtures or beams, the two hues meeting at a hard edge or splitting the frame into halves, off-hue points enlarged into fields, a third hue family, painted concept-art rendering, matte-painting sci-fi interiors, exposed pipework and cable tangles as decoration, invented megastructures, crowds of indistinct figures filling the midground, illegible garbled signage text, halos or bloom on individual windows, windows bright enough to rival the anchor emitters, windows casting visible light onto walls or ground, perfectly uniform fully-lit window grids, dead pure-black buildings in a wide night frame, raising the anchor-emitter count to fake density, clear transparent night air, pure black sky, visible stars or a clean moon, crushed pure-black shadow, uniform halo size at every distance, full contrast retained into the far distance, haze rendered as clouds, plumes, drifting smoke, or a fog bank, micro-text that glows or blooms, micro-text carrying readable words in any language, micro-text laid over the subject or a reflective surface, crisp vector-sharp overlay type, any large readable headline set into the image, boxes or frames marking the title region, placeholder lettering under `reserve`, a region lightened or vignetted to advertise itself, glowing or neon-tube titles, titles with outer glow or bloom, title reflections in wet ground, gradient or two-colour title fills, rounded or humanist title letterforms, script or handwritten titles, CJK characters in the title, titles longer than three words, three or more title lines, and chromatic offset applied to more than one edge.
+Avoid dense neon signage filling the frame, cyan-and-magenta twin-hue clash, stacked signboards forming a wall of text, ultra-wide low-angle street perspective, a human whose clothing or gesture is legible, perfectly symmetrical mirrored reflection, a large central silhouette, skyline panorama backdrops, identifiable landmark composition, clear atmosphere-free night sky, portrait-photography logic where a person is the subject, glowing props, LED masks, handheld light sources, posed stances, wide-aperture background blur, cybernetic limbs, mechanical implants, flying vehicles, holographic projections, katakana neon as decoration, high-saturation violet-cyan gradients, cinematic key lighting, volumetric god rays, hard rim light, 3D render feel, over-sharpening, AI smoothing, commercial poster layout, large display headlines, logos, watermarks, floating overlay typography, glitch or scanline text effects, soft diffuse lettering halos, rounded or script letterforms, a flat wash in which every light shares one identical hue, traffic signals or car lights repainted into the governing hue, invented floating colored glows with no physical source, a counter-field that grows its own visible fixtures or beams, a counter-field confined to sky and fog with no surface carrying it, a counter-field desaturated into neutral grey while still covering its area, haze that drains colour instead of lowering contrast, an off-hue point coloured close to the ambient half of the pair, the two hues meeting at a hard edge or splitting the frame into halves, off-hue points enlarged into fields, a third hue family, painted concept-art rendering, matte-painting sci-fi interiors, exposed pipework and cable tangles as decoration, invented megastructures, crowds of indistinct figures filling the midground, illegible garbled signage text, halos or bloom on individual windows, windows bright enough to rival the anchor emitters, windows casting visible light onto walls or ground, perfectly uniform fully-lit window grids, dead pure-black buildings in a wide night frame, raising the anchor-emitter count to fake density, clear transparent night air, pure black sky, visible stars or a clean moon, crushed pure-black shadow, uniform halo size at every distance, full contrast retained into the far distance, haze rendered as clouds, plumes, drifting smoke, or a fog bank, micro-text that glows or blooms, micro-text carrying readable words in any language, micro-text laid over the subject or a reflective surface, crisp vector-sharp overlay type, any large readable headline set into the image, boxes or frames marking the title region, placeholder lettering under `reserve`, a region lightened or vignetted to advertise itself, glowing or neon-tube titles, titles with outer glow or bloom, title reflections in wet ground, gradient or two-colour title fills, rounded or humanist title letterforms, script or handwritten titles, CJK characters in the title, titles longer than three words, three or more title lines, and chromatic offset applied to more than one edge.
 
 ## Output Format 输出格式
 
@@ -460,6 +478,9 @@ Before returning, verify:
 - Does the emitted hue own every actual light source in the frame?
 - Is the counter-field ambient — sky, fog, unlit distance — with no visible fixture or beam of its own?
 - Does the counter-field occupy roughly 25%-35%, and stay darker and lower in contrast than the emitters?
+- Does at least half of the counter-field sit on named physical surfaces rather than in sky and fog?
+- At thumbnail scale, is the counter-field still identifiable as a specific hue rather than neutral grey?
+- Is every truthful off-hue point visibly different from **both** halves of the complementary pair, not just the emitted one?
 - Is there at least one place, preferably the wet ground, where the two families visibly mix instead of meeting at a hard edge?
 - Do the hues avoid splitting the frame into two clean halves?
 - Does the air read as a dense polluted city rather than clear night air?
