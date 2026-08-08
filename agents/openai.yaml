@@ -1,0 +1,4 @@
+interface:
+  display_name: "Neil Monochrome Night"
+  short_description: "Source-faithful atmospheric night photo restyling"
+  default_prompt: "Use $neil-monochrome-night-v0-1 to restyle this night photo while preserving its scene identity."
