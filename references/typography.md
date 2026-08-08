@@ -4,15 +4,15 @@ The phrase is part of the default style, not an optional poster overlay. Omit it
 
 ## Copy rule
 
-- If the user gives wording, render it verbatim; explicit wording overrides the default two-word rule.
+- If the user gives wording, render it verbatim in the supplied language, capitalization, and word count; explicit wording overrides every default copy restriction below.
 - Otherwise author **exactly two short English words**, uppercase.
-- Prefer a total of 7–18 letters excluding the space.
+- In default mode, prefer a total of 7–18 letters excluding the space.
 - Use one phrase once. Do not add a subtitle, logo, date, extra slogan, or decorative pseudo-writing. If the user opts out, add no phrase or replacement text.
 - Make the words readable at ordinary viewing size and verify spelling at full size.
 
 Choose language that feels like a found message about place, time, weather, waiting, closure, or interior state. The desired cadence is terse and slightly uncanny, not a literal business name or generic `NIGHT CITY` label. Examples of cadence only—not fixed defaults—include `HARBOR STATIC`, `NO DEPARTURE`, `STAY LATE`, `LAST AISLE`, `INNER WEATHER`, and `AFTER HOURS`.
 
-Avoid copyrighted slogans, brand imitation, gibberish, CJK glyph generation, sentences, and more than two lines.
+In default mode, avoid copyrighted slogans, brand imitation, gibberish, CJK glyph generation, sentences, and more than two lines. In user-supplied mode, do not rewrite or reject the requested wording merely because it is CJK, a sentence, or longer than two words; instead fit it to one plausible carrier and keep all characters exact.
 
 ## Physical carrier
 
@@ -41,21 +41,22 @@ The phrase is an important anchor but not a floating headline. Its apparent size
 
 ## Prompt clause
 
-Use one unambiguous clause:
+Use the clause for the active mode:
 
 ```text
-Exact text: render "[TWO WORDS]" once and only once, uppercase and correctly spelled, as [carrier] in [emitted hue]; condensed geometric monolinear lettering with squared terminals, a sharp bright core and tight local bloom; obey the carrier perspective and illuminate nearby haze/material; create a broken reflection only in wet, water, or condensation modes, and in dry-haze mode do not invent wetness; no other new readable text.
+Default two-word: render "[TWO WORDS]" once and only once, uppercase and correctly spelled, as [carrier] in [emitted hue]; condensed geometric monolinear lettering with squared terminals, a sharp bright core and tight local bloom; obey the carrier perspective and illuminate nearby haze/material; create a broken reflection only in wet, water, or condensation modes, and in dry-haze mode do not invent wetness; no other new readable text.
+User-supplied exact text: render "[EXACT USER STRING]" once and only once, preserving every character, language, capitalization, spacing, and word count, as [carrier] in [emitted hue]; obey the carrier perspective and illuminate nearby haze/material; no paraphrase, translation, deletion, addition, or other new readable text.
+Opt-out: add no new text, letters, pseudo-writing, sign copy, subtitle, logo, or replacement phrase.
 ```
 
 ## Validation and correction
 
 At full size verify:
 
-- exactly the requested two words are present and correctly spelled;
-- the phrase appears once;
-- it is attached to a physical carrier and follows perspective;
-- its hue belongs to the emitter family;
-- local air/material response makes it part of the scene;
+- in default mode, exactly two authored uppercase English words are present and correctly spelled;
+- in user-supplied mode, the full requested string is present verbatim;
+- in opt-out mode, no new readable or pseudo-readable text is present;
+- when text is active, the phrase appears once, attaches to a physical carrier, follows perspective, uses the emitter family, and creates a plausible local air/material response;
 - no extra generated pseudo-text competes with it.
 
-If the phrase fails, use the one permitted regeneration to restate the exact wording, carrier, position, and `once and only once`. Keep the successful identity anchors, composition, color relationship, medium, and blend zone unchanged.
+If active text fails, use the one permitted regeneration to restate the exact wording, carrier, position, and `once and only once`. If opt-out fails, restate that no new text or substitute mark may appear. Keep the successful identity anchors, composition, color relationship, medium, and blend zone unchanged.

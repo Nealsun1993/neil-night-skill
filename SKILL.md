@@ -1,6 +1,6 @@
 ---
 name: neil-monochrome-night-v0-1
-description: "Transform a supplied environment-led night or low-light photograph into the Neil Monochrome Night look: a controlled 9:16 scene reconstruction with a broad cyan, teal, or green field shaped by industrial haze and urban light pollution; concentrated amber, red, or magenta practical emitters; deep readable darkness; a scene-appropriate dry-haze, post-rain, active-rain, water, or condensation mode; and a default two-word uppercase English neon phrase embedded in the place. Preserve recognizable location DNA and photographic materials, but allow reframing, simplification, weather conversion, and limited scene rebuilding. Use when the user explicitly names this skill or clearly asks for this exact stylized night treatment. Do not use for ordinary source-faithful grading, generic cyberpunk art, simple exposure correction, text-free documentary edits, or close portraits and product shots whose subject must remain primary."
+description: "Transform a supplied environment-led night or low-light photograph into the Neil Monochrome Night look: a controlled 9:16 scene reconstruction with a broad cyan, teal, or green field shaped by industrial haze and urban light pollution; concentrated amber, warm-white, red, or magenta practical emitters; deep readable darkness; a scene-appropriate dry-haze, post-rain, active-rain, water, or condensation mode; and a default two-word uppercase English neon phrase embedded in the place. Preserve recognizable location DNA and photographic materials, but allow reframing, simplification, weather conversion, and limited scene rebuilding. Use when the user explicitly names this skill or clearly asks for this exact stylized night treatment. Do not use for ordinary source-faithful grading, generic cyberpunk art, simple exposure correction, text-free documentary edits, or close portraits and product shots whose subject must remain primary."
 ---
 
 # Neil Monochrome Night
@@ -16,8 +16,8 @@ Resolve conflicts in this order:
 1. Follow the user's explicit request.
 2. Preserve two to four location-identity anchors from the source.
 3. Establish the 9:16 environment-led composition.
-4. Make the complementary light relationship, industrial haze, and light pollution unmistakable.
-5. Choose a scene-appropriate weather mode and color bridge without forcing rain or wetness.
+4. Make the complementary light relationship, industrial haze, and light pollution unmistakable at thumbnail size.
+5. Choose a scene-appropriate surface state and color bridge. Separate falling rain from residual wetness: prefer post-rain wet ground for paved outdoor scenes that need a stronger low-frame bridge, while keeping active rain optional.
 6. Add the short in-scene neon phrase.
 7. Keep ordinary materials and scale photographic.
 
@@ -32,8 +32,9 @@ View every local target before editing it. Record a compact internal card:
 - **Disposable facts:** crowd count, minor vehicles, clutter, small signs, exact window occupancy, and peripheral objects that may be simplified.
 - **Vertical plan:** what will occupy the upper atmospheric field, middle scene, and lower material or reflective field after rebuilding to 9:16.
 - **Color pair:** choose one emitted family and its broad ambient counter-field from the kernel.
-- **Atmosphere invariant:** industrial particulate haze, urban light pollution, a colored non-black sky, and reduced distant contrast.
-- **Weather mode:** dry polluted haze, post-rain without falling rain, active rain, waterfront/water, or interior condensation. When the source and user do not decide it, vary the mode rather than defaulting to rain.
+- **Light inventory:** set the scene scale, then distinguish concentrated anchor emitters from small structural sources such as windows and distant lamps. For an ordinary reconstruction, use the scene-scale budget from the kernel without an automatic percentage increase. If the user explicitly asks for a relative increase such as 10%, use the supplied or user-approved edit target as the baseline and interpret the percentage as aggregate visible luminous-point count/coverage, not frame area; make the smallest plausible addition without changing environmental exposure or black level.
+- **Atmosphere invariant:** industrial particulate haze or humid interior air, urban light pollution, reduced distant contrast, and a colored non-black outdoor sky or colored ceiling/glass/deep-interior field when no sky is visible.
+- **Weather mode:** dry polluted haze, post-rain without falling rain, active rain, waterfront/water, or interior condensation. Treat precipitation and surface wetness as separate decisions. For an outdoor paved scene with a broad lower field and no stronger natural bridge, prefer post-rain without falling rain. Choose dry haze only when named low physical carriers can still sustain strong color opposition.
 - **Color bridge:** in wet modes, name the broken reflective surface; in dry mode, name the haze, glass, matte facade, asphalt, concrete, foliage, or other material where both families overlap without invented wetness.
 - **Phrase mode:** `default two-word`, `user-supplied exact text`, or `opt-out`. In default mode, author exactly two short uppercase English words.
 
@@ -63,22 +64,23 @@ Never replace the place with a different city, invent megastructures or futurist
 
 ## Build the style
 
-Apply relationships 1–4 and 6 on every task. Apply relationship 5 by default unless the user explicitly supplies different wording or opts out of text:
+Apply relationships 1–4 and 6–7 on every task. Apply relationship 5 by default unless the user explicitly supplies different wording or opts out of text:
 
 1. **Environment-led vertical frame:** large atmospheric or dark negative space, clear depth, and no poster border or letterboxing.
-2. **Complementary opposition:** a broad cool environmental field against smaller, brighter practical emitters. The two families must read at thumbnail size.
-3. **Industrial light-polluted air:** the sky is colored rather than black; particulate haze catches urban glow; the horizon carries light pollution; distance loses contrast; bloom widens slightly with depth. This is the stable atmospheric signature whether or not it rains.
-4. **Scene-appropriate color bridge:** in wet, water, or condensation modes, use broken reflections interrupted by ripples, seams, droplets, texture, or dry patches. In dry-haze mode, mix the two families through particulate air, glass, and named matte materials without adding puddles or mirror wetness.
+2. **Complementary opposition:** a broad cool environmental field against smaller, brighter practical emitters. The two families must read at thumbnail size. Keep a clearly identifiable counter-field core across roughly 25%–35% of the frame; lower-contrast contamination may extend farther. Keep the counter-field darker and softer than the emitters, and control emitters by area and count rather than muting saturation or darkening the environment.
+3. **Industrial light-polluted air:** outdoors, the sky is colored rather than black, particulate haze catches urban glow, and the horizon carries light pollution. In a windowless interior, route the same dirty luminous depth through humid air, ceiling, glass, and distant dark planes without inventing a sky or horizon. In both cases distance loses contrast and bloom widens slightly with depth.
+4. **Scene-appropriate color bridge:** in wet, water, or condensation modes, use broken reflections interrupted by ripples, seams, droplets, texture, or dry patches. When a paved foreground is the bridge, make the wet material visibly occupy the lower field rather than adding a faint clean sheen. In dry-haze mode, mix the two families through particulate air, glass, and named matte materials without adding puddles or mirror wetness.
 5. **In-scene phrase:** in default mode, one readable two-word uppercase English neon phrase is physically attached to the place and participates in nearby air and material response. In user-supplied mode, use the exact wording instead. In opt-out mode, add no new text.
 6. **Photographic world:** ordinary materials, restrained local bloom, imperfect exposure, soft atmospheric depth, and small irregularities remain believable.
+7. **Scene-scaled light density:** for an ordinary reconstruction, use 1–3 concentrated anchors at intimate scale and 3–8 at street or city scale. Only when the user explicitly requests a relative increase, compare against the supplied or approved target and raise aggregate luminous-point count/coverage by roughly that amount—not by a share of the whole frame—without darkening the environment or boosting existing lamp intensity. Prefer the smallest plausible addition through sparse irregular windows, continuation of an existing lamp sequence, or other ordinary sources. Structural windows remain small midtone rectangles with many dark gaps, no individual halo, and no broad cast light; they occupy about 10%–25% of a visible facade at street scale and up to 40% only at city scale. Keep the brightest single emitting region below 15% of the frame.
 
 Avoid using the label `cyberpunk` in the generation prompt; describe the observable industrial haze, light pollution, color, material, and typography instead.
 
-### Vary the weather
+### Vary precipitation, not just wetness
 
-- For a single image, choose among compatible modes from the Reconstruction Card; use active rain only when it improves the scene rather than as the automatic default.
-- For a batch of three or more, active rain may appear in at most half the results unless the user asks for a rain series. Include at least one result with no falling rain, and do not repeat the same medium mechanically across the batch.
-- A dry polluted-haze result must still show colored airborne scatter, horizon glow, and distance falloff. `Dry` never means clean transparent air.
+- For a single outdoor image with a substantial paved lower field, default to post-rain without falling rain when residual water materially strengthens the color bridge. Use active rain only when visible precipitation improves the scene.
+- For a batch of three or more, active rain may appear in at most half the results unless the user asks for a rain series. Include at least one result with no falling rain; that result may be post-rain rather than dry. Do not repeat the same precipitation medium mechanically across the batch.
+- Treat dry polluted haze as a deliberate variant, not the automatic opposite of rain. Use it when the user or source calls for dryness, or when haze plus named low surfaces already creates forceful thumbnail-scale color opposition. `Dry` never means clean transparent air.
 
 ## Compile a compact reconstruction prompt
 
@@ -90,13 +92,14 @@ Input: Image 1 is the sole spatial and semantic scaffold, not a pixel-fidelity l
 Primary request: rebuild Image 1 into the Neil Monochrome Night look in a full-bleed 9:16 portrait frame
 Must retain: [scene class, camera direction, two to four identity anchors and their spatial relationship]
 Vertical composition: [upper atmospheric field, middle scene, lower material/reflective field; named leading lines and negative space]
-Allowed reconstruction: simplify [disposable facts]; establish industrial haze and light pollution; apply [selected weather mode and its permitted surface state]; add one plausible physical text carrier; rebuild only peripheral or non-identity geometry needed for 9:16
-Light architecture: [emitted family] from [specific practical sources] against a broad [ambient counter-field] across [sky/air plus named material carriers]; keep dark neutral structure between them
-Atmosphere and weather: industrial particulate haze, urban light pollution, colored non-black sky, reduced distant contrast, depth-scaled local halos; selected mode is [dry haze / post-rain / active rain / water / condensation], with [falling-rain and surface-state instructions]
-Color bridge: [wet/water mode: named surface mixes both families in broken physically plausible reflections; dry mode: named haze, glass, or matte materials overlap both families with no invented wetness]
+Allowed reconstruction: simplify [disposable facts]; establish industrial haze and light pollution; apply [selected weather mode and its permitted surface state]; when text is active, add one plausible physical text carrier; rebuild only peripheral or non-identity geometry needed for 9:16
+Light architecture: [saturated emitted family] from [specific practical sources] against a broad, chromatically identifiable [ambient counter-field] with a 25%-35% readable core across [sky/air plus named material carriers]; when air and surfaces are both available, route at least half of that readable core through [named physical carriers including one low carrier]; keep the counter-field darker and softer than emitters, control emitters by area and count rather than desaturation, keep any truthful off-hue points below 5%, keep the brightest single emitting region below 15%, and keep dark neutral structure between them
+Light-source density: scene scale is [intimate / street / city] with [1-3 / 3-8 / 3-8] concentrated anchors; for an ordinary reconstruction use that budget with no automatic percentage increase; only for a user-requested relative edit, use Image 1 or the named approved target as the baseline and add approximately [requested percent] more aggregate visible luminous-point count/coverage through the smallest plausible change in [existing architectural window slots, continuation of an existing lamp sequence, or other ordinary carriers]; preserve environmental exposure, black point, haze, and existing lamp intensity; keep structural windows small, irregular, midtone, non-blooming, and non-casting, with roughly 10%-25% facade occupancy at street scale and up to 40% only at city scale
+Atmosphere and weather: industrial particulate haze or humid interior air, urban light pollution, reduced distant contrast, depth-scaled local halos; outdoors use a colored non-black sky and horizon glow, while windowless interiors use colored ceiling/glass/deep-air fields with no invented sky; selected mode is [dry haze / post-rain / active rain / water / condensation], with falling-rain state and surface-wetness state specified separately
+Color bridge: [wet/water mode: named lower surface is visibly wet and mixes both families in broken physically plausible reflections; dry mode: named haze, glass, or matte materials overlap both families with no invented wetness]
 Exact text: [default: render "TWO WORDS" once, uppercase; user-supplied: render the exact supplied wording once; opt-out: add no new text]; when active, place it on [physical carrier] in [emitted hue], with sharp condensed lettering and tight local bloom; light nearby air/material and reflect only where plausible
 Photographic finish: believable ordinary materials and scale, deep but readable shadows, natural lens response, slight grain, no illustration or 3D sheen
-Avoid: source-faithful-only color grade, clean transparent air, black empty sky, rain on every image, forced puddles in dry mode, weak color opposition, floating overlay title, long or garbled text, dense neon clutter, hero character, sci-fi props, new landmark, perfect mirror reflection, global HDR glow
+Avoid: source-faithful-only color grade, clean transparent air, black empty visible sky or featureless interior depth, falling rain on every image, forced puddles in dry mode, weak color opposition, floating overlay title, long or garbled text, dense neon clutter, hero character, sci-fi props, new landmark, perfect mirror reflection, global HDR glow
 ```
 
 Do not ask the model to preserve every object, every person, exact signage, or the original aspect ratio. Those instructions suppress the intended reconstruction.
@@ -114,19 +117,22 @@ Inspect at thumbnail and full size. Accept only when all gates pass:
 
 - **Recognizable DNA:** the scene class and selected identity anchors still identify the source place.
 - **Vertical rebuild:** the result is a deliberate near-9:16 composition within 1% of the 9:16 ratio, with atmospheric negative space—not the original frame padded or lightly cropped.
-- **Color opposition:** a large cool ambient field and smaller bright emitter family are both unmistakable; neither collapsed to gray or a single wash.
-- **Polluted atmosphere:** industrial haze and light pollution create a colored non-black sky, horizon glow, airborne scatter, and distance falloff; falling rain is not required.
-- **Weather logic:** the result follows the selected mode. Dry haze has no forced puddles or falling rain; post-rain has wet surfaces without falling rain; active rain visibly affects air and surfaces.
-- **Color bridge:** wet modes use a named broken reflection; dry mode visibly overlaps the two families through haze, glass, or named matte materials.
+- **Color opposition:** a large cool ambient field and smaller bright emitter family are both unmistakable at thumbnail size; the counter-field has a clearly readable 25%–35% core, remains darker and softer than the emitters, and—when air and surfaces are both available—places at least half of that readable core on named physical carriers including one low carrier. Neither family collapsed to gray, low-chroma neutrality, or a single wash. The emitter remains saturated and is restrained by area rather than desaturation or environmental darkening.
+- **Light-source density:** the concentrated anchor count matches the scene-scale range and the brightest single emitting region remains below 15%. For an ordinary reconstruction, no arbitrary percentage increase was applied. For an explicit relative edit, the supplied or approved target is the baseline and the requested increase appears through the smallest plausible change in aggregate visible luminous-point count/coverage—not frame area, a darker environment, brighter existing lamps, or a global contrast curve. Structural windows remain irregular midtone texture with many dark gaps, stay within the scene-scale facade range, and do not bloom or cast broad light.
+- **Polluted atmosphere:** outdoors, industrial haze and light pollution create a colored non-black sky, horizon glow, airborne scatter, and distance falloff. Windowless interiors instead use humid/particulate air, colored ceiling or glass, and softened deep planes without inventing a sky. Falling rain is not required.
+- **Weather logic:** the result follows the selected mode. Dry haze has no forced puddles or falling rain; post-rain has tactile residual water without falling rain; active rain visibly affects air and surfaces.
+- **Color bridge:** wet modes use a named, visibly substantial broken reflection that routes both families through the lower field; dry mode visibly overlaps the two families through haze, glass, or named low matte materials.
 - **Text object:** in default mode, exactly one readable two-word uppercase English phrase is embedded in perspective and emits light; in user-supplied mode, the exact requested wording appears once; in opt-out mode, no new text appears.
 - **Photographic world:** ordinary scene scale and material behavior survive; no generic futuristic set dressing.
 
-Reject a result that merely looks like a restrained night grade, preserves a non-portrait source ratio, has clean transparent air, applies a rain template to every batch item, omits the phrase when text is active, lacks a material route for the ambient color, or replaces the place with unrelated spectacle.
+Reject a result that merely looks like a restrained night grade, preserves a non-portrait source ratio, has clean transparent air, uses faint clean-looking sheen for a post-rain mode, applies falling rain to every batch item, mutes the complementary pair until it lacks impact, omits the phrase when text is active, lacks a low material route for the ambient color, or replaces the place with unrelated spectacle.
 
 If correction is needed, regenerate at most once. Fix the largest style collapse first—usually composition, counter-field, polluted atmosphere, weather logic/color bridge, or typography—while restating the identity anchors. Do not revert to source-fidelity instructions as the correction strategy.
 
+If the corrected result still fails any gate, stop. Do not label or publish it as an accepted final. Report the failed gates, keep the best attempt clearly marked as diagnostic only when useful, and return the Reconstruction Card plus compiled prompt so the user can decide whether to continue.
+
 ## Return
 
-Return the final image and a short Chinese note naming the preserved identity anchors, the chosen complementary pair, the haze/light-pollution treatment, the weather mode and color bridge, and the phrase. Include the full compiled prompt only when the user asks.
+Return the final image and a short Chinese note naming the preserved identity anchors, the chosen complementary pair, the haze/light-pollution treatment, and the weather mode and color bridge. When text is active, name the phrase; when the user opted out, state that no new text was added. Include the full compiled prompt only when the user asks.
 
 If image editing is unavailable, return the Reconstruction Card and compiled prompt instead.
