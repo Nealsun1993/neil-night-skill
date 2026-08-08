@@ -44,7 +44,7 @@ The phrase is an important anchor but not a floating headline. Its apparent size
 Use one unambiguous clause:
 
 ```text
-Exact text: render "[TWO WORDS]" once and only once, uppercase and correctly spelled, as [carrier] in [emitted hue]; condensed geometric monolinear lettering with squared terminals, a sharp bright core and tight local bloom; obey the carrier perspective, illuminate nearby moisture/material, and create only physically plausible broken reflection; no other new readable text.
+Exact text: render "[TWO WORDS]" once and only once, uppercase and correctly spelled, as [carrier] in [emitted hue]; condensed geometric monolinear lettering with squared terminals, a sharp bright core and tight local bloom; obey the carrier perspective and illuminate nearby haze/material; create a broken reflection only in wet, water, or condensation modes, and in dry-haze mode do not invent wetness; no other new readable text.
 ```
 
 ## Validation and correction
