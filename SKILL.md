@@ -3,7 +3,7 @@ name: neil-monochrome-night-v0-1
 description: "Restyle a supplied night or low-light photograph into a 9:16 night scene built on one complementary pair — amber against teal-green, red against cyan-blue, warm white against petrol blue — where the warm half emits from every real light source and the cool half fills sky, fog and unlit distance as ambient air, the two mixing visibly on wet ground. Truthful off-hue lights like traffic signals keep their real colour. The air is deliberately dirty: haze, a sky that is never black, lifted blacks, contrast dying with distance, halos widening toward the background. Visible weather fills the frame, any human stays a silhouette under 10% of frame height, emitter count scales with the scene, and lit windows give buildings mass at city scale. Optional layers add unreadable micro-text and a short English title. Use when the user supplies a night photo and wants complementary colour tension and polluted-city atmosphere with photographic realism, rather than dense neon signage, clear night air, or painted concept art."
 ---
 
-# neil-monochrome-night v0.9.1
+# neil-monochrome-night v0.10
 
 Restyle a supplied night photograph. Preserve the signature **脏空气、暖光冷场、补色对抗、湿地融合、窗光成体、人物极小**:
 
@@ -66,7 +66,7 @@ If the source is a daylight or bright-interior photograph, say so and stop. This
 Resolve these fields in order. Compile only what becomes pixels.
 
 1. **Canvas and scale:** 9:16 vertical unless the user requests 3:4 or 4:5, plus the scene scale — intimate, street, or city.
-2. **Hue architecture:** the complementary pair, which half is emitted and which is the ambient counter-field, the counter-field's extent, **the named physical surfaces carrying at least half of it with a share for each**, the one or two truthful off-hue points each differing from both halves, and at least one named blend zone.
+2. **Hue architecture:** the complementary pair, the counter-field anchor if used with the architectural line it follows, which half is emitted and which is the ambient counter-field, the counter-field's extent, **the named physical surfaces carrying at least half of it with a share for each**, the one or two truthful off-hue points each differing from both halves, and at least one named blend zone.
 3. **Darkness allocation:** which regions go to shadow and how deep, per the scale row.
 4. **Emitter budget:** which anchor lights survive, which are extinguished, which are added.
 5. **Window-light field:** at street and city scale, which facades carry lit windows, their density, and the near-warm to far-cool gradient.
@@ -125,6 +125,23 @@ Ambient does not mean airborne. A hue that exists only in sky and fog has nothin
 - **At least one carrier must sit low in the frame** — far wet paving, an unlit kerb, the underside of foliage, a railing, a low wall. Without one, the counter-field gets trapped up on the towers and the wet ground below stays single-hued, which kills the blend zone in Layer 5.
 - Name the carrier surfaces individually in the prompt, with an approximate share for each. "Cool green in the sky and haze" is not enough; "cool green across the unlit right facade, the far blocks, the foliage mass, and the wet paving outside the lamp pools" is.
 - In the sky the counter-field is not flat: it holds the upper sky and gives way to the emitted hue near the horizon, per the skyglow gradient in the Air Engine. That vertical transition is one blend zone, but it must not be the only one.
+
+**Counter-field anchor — the one permitted emissive exception.**
+
+A thin linear strip of the counter-field hue, run along a wall base, kerb, eaves line, handrail, or awning edge. It exists for exactly one job: **to get the cool colour down to the ground**, where surfaces alone cannot carry it and the blend zone would otherwise die.
+
+This is the only place the counter-field is allowed to emit. State it in the prompt as a deliberate exception, not as a second light family.
+
+- **One or two strips. Never more.**
+- **Linear and thin.** A run of tube or LED tape, not a panel, not a glowing wall, not a building outline.
+- **Low in the frame.** It sits in the lower half. A strip high on a tower defeats the purpose.
+- **Under 3% of the frame** for the strips themselves.
+- **The reflection is the point.** Its smear across wet ground is what actually delivers the colour, and that reflected area counts toward the physical-surface share above.
+- **It does not consume the anchor-emitter budget.** It is not one of the one-to-eight concentrated sources.
+- It stays dimmer than every Layer 1 emitter. It is a line of colour, not a highlight.
+- The rest of the counter-field remains strictly non-emissive. This exception covers the strip and nothing else.
+
+**Required** whenever the counter-field has no other route into the lower frame — in practice whenever `reflective surface: none`, or when no unlit low surface in the scene can plausibly carry the hue. Otherwise optional, and worth using when the ground reads single-hued.
 
 **Chroma floor — area is not enough.**
 
@@ -338,6 +355,7 @@ Choose one option per axis before compiling. If recent outputs repeat a combinat
 | Axis | Options |
 |---|---|
 | complementary pair | amber ↔ teal-green / signal red ↔ cyan-blue / warm white ↔ petrol blue / magenta-pink ↔ cool green |
+| counter-field anchor | none / one low strip / two low strips |
 | off-hue point | traffic signal green / traffic signal red / sodium street lamp / car taillight / warm shopfront window / cold service light |
 | blend zone | reflection overlap / medium halo / bloom edge transition |
 | window density | sparse scattered / half-lit rows / dense with dark gaps / not applicable at intimate scale |
@@ -365,6 +383,8 @@ Choose one option per axis before compiling. If recent outputs repeat a combinat
 - `all filled block knocked out` requires the text to sit on a light box or solid sign, not a wall projection or reflection-only carrier.
 - `ground-level macro` requires `single object` and `human: none`.
 - `reflective surface: none` requires `night fog` or `falling snow`, or the lower frame reads empty. It **also** requires naming a non-sky physical carrier for the counter-field — a large unlit facade, a foliage mass, or a block of distant buildings. Without a reflective surface the counter-field loses its biggest landing area, and sky plus fog alone will not hold it.
+- `counter-field anchor` cannot be `none` when `reflective surface: none`, or when no unlit low surface in the scene can plausibly carry the counter-field. In those configurations the strip is the only route the cool hue has to the ground.
+- `counter-field anchor` runs along an existing architectural line in the source — wall base, kerb, eaves, handrail, awning edge. Never invent a free-floating strip.
 - `turbidity: heavy particulate` cannot pair with a shadow share in the top fifth of its scale row, and never reduces the counter-field's chroma. Heavy haze plus a maxed shadow budget drains the frame to grey.
 - `shadow only` cannot pair with `ground-level macro`.
 - `text carrier: reflection only` cannot pair with `reflective surface: none`.
@@ -414,6 +434,10 @@ Regenerate at most once, correcting only the observed failure:
 - **Flat single-color wash:** the counter-field was absorbed into the emitted hue. Name the complementary color and the exact regions it must occupy: sky, fog, unlit distance.
 - **Counter-field turned emissive:** it grew visible fixtures or beams. Restate it as ambient air and unlit surface with no source.
 - **Counter-field airborne only:** it exists in sky and haze but touches no surface. Name specific physical carriers — unlit facade, distant blocks, foliage, wet paving outside the lit pools — with a share for each.
+- **Anchor became a light wall:** the strip widened into a panel, a glowing facade, or a full building outline. Restate it as a single thin line following one architectural edge.
+- **Anchor too high:** move it to the lower half of the frame; a strip up on a tower delivers nothing to the ground.
+- **Anchor outshining the emitters:** dim it below every Layer 1 source. It is a line of colour, not a highlight.
+- **Anchor floating free:** bind it to a named architectural line present in the source.
 - **Counter-field stranded high:** it landed on windows and towers but nothing low, so the ground below stays single-hued. Name a low carrier — far wet paving, unlit kerb, foliage underside, railing — and let it reach the reflective surface.
 - **Sky emptied of the counter-field:** everything got pushed onto surfaces. Restate the split: surfaces 50-70%, sky and fog 30-50%, neither at zero.
 - **Counter-field desaturated to grey:** it holds its area but lost its hue. Restate the chroma floor: identifiable as a specific colour at thumbnail scale, and haze must not drain it.
@@ -457,7 +481,7 @@ Regenerate at most once, correcting only the observed failure:
 
 ## Hard Avoids 负面约束
 
-Avoid dense neon signage filling the frame, cyan-and-magenta twin-hue clash, stacked signboards forming a wall of text, ultra-wide low-angle street perspective, a human whose clothing or gesture is legible, perfectly symmetrical mirrored reflection, a large central silhouette, skyline panorama backdrops, identifiable landmark composition, clear atmosphere-free night sky, portrait-photography logic where a person is the subject, glowing props, LED masks, handheld light sources, posed stances, wide-aperture background blur, cybernetic limbs, mechanical implants, flying vehicles, holographic projections, katakana neon as decoration, high-saturation violet-cyan gradients, cinematic key lighting, volumetric god rays, hard rim light, 3D render feel, over-sharpening, AI smoothing, commercial poster layout, large display headlines, logos, watermarks, floating overlay typography, glitch or scanline text effects, soft diffuse lettering halos, rounded or script letterforms, a flat wash in which every light shares one identical hue, traffic signals or car lights repainted into the governing hue, invented floating colored glows with no physical source, a counter-field that grows its own visible fixtures or beams, a counter-field confined to sky and fog with no surface carrying it, a counter-field pushed entirely onto surfaces leaving the sky empty of it, a counter-field stranded on high windows while the ground stays single-hued, a counter-field desaturated into neutral grey while still covering its area, haze that drains colour instead of lowering contrast, an off-hue point coloured close to the ambient half of the pair, the two hues meeting at a hard edge or splitting the frame into halves, off-hue points enlarged into fields, a third hue family, painted concept-art rendering, matte-painting sci-fi interiors, exposed pipework and cable tangles as decoration, invented megastructures, crowds of indistinct figures filling the midground, illegible garbled signage text, halos or bloom on individual windows, windows bright enough to rival the anchor emitters, windows casting visible light onto walls or ground, perfectly uniform fully-lit window grids, dead pure-black buildings in a wide night frame, raising the anchor-emitter count to fake density, clear transparent night air, pure black sky, visible stars or a clean moon, crushed pure-black shadow, uniform halo size at every distance, full contrast retained into the far distance, haze rendered as clouds, plumes, drifting smoke, or a fog bank, micro-text that glows or blooms, micro-text carrying readable words in any language, micro-text laid over the subject or a reflective surface, crisp vector-sharp overlay type, any large readable headline set into the image, boxes or frames marking the title region, placeholder lettering under `reserve`, a region lightened or vignetted to advertise itself, glowing or neon-tube titles, titles with outer glow or bloom, title reflections in wet ground, gradient or two-colour title fills, rounded or humanist title letterforms, script or handwritten titles, CJK characters in the title, titles longer than three words, three or more title lines, and chromatic offset applied to more than one edge.
+Avoid dense neon signage filling the frame, cyan-and-magenta twin-hue clash, stacked signboards forming a wall of text, ultra-wide low-angle street perspective, a human whose clothing or gesture is legible, perfectly symmetrical mirrored reflection, a large central silhouette, skyline panorama backdrops, identifiable landmark composition, clear atmosphere-free night sky, portrait-photography logic where a person is the subject, glowing props, LED masks, handheld light sources, posed stances, wide-aperture background blur, cybernetic limbs, mechanical implants, flying vehicles, holographic projections, katakana neon as decoration, high-saturation violet-cyan gradients, cinematic key lighting, volumetric god rays, hard rim light, 3D render feel, over-sharpening, AI smoothing, commercial poster layout, large display headlines, logos, watermarks, floating overlay typography, glitch or scanline text effects, soft diffuse lettering halos, rounded or script letterforms, a flat wash in which every light shares one identical hue, traffic signals or car lights repainted into the governing hue, invented floating colored glows with no physical source, a counter-field that grows its own visible fixtures or beams, a counter-field confined to sky and fog with no surface carrying it, a counter-field pushed entirely onto surfaces leaving the sky empty of it, a counter-field stranded on high windows while the ground stays single-hued, counter-field strips widened into glowing panels or lit walls, strips outlining whole buildings, more than two strips, strips floating free of any architectural edge, strips placed high in the frame, strips brighter than the emitters, the counter-field emitting anywhere other than the permitted strip, a counter-field desaturated into neutral grey while still covering its area, haze that drains colour instead of lowering contrast, an off-hue point coloured close to the ambient half of the pair, the two hues meeting at a hard edge or splitting the frame into halves, off-hue points enlarged into fields, a third hue family, painted concept-art rendering, matte-painting sci-fi interiors, exposed pipework and cable tangles as decoration, invented megastructures, crowds of indistinct figures filling the midground, illegible garbled signage text, halos or bloom on individual windows, windows bright enough to rival the anchor emitters, windows casting visible light onto walls or ground, perfectly uniform fully-lit window grids, dead pure-black buildings in a wide night frame, raising the anchor-emitter count to fake density, clear transparent night air, pure black sky, visible stars or a clean moon, crushed pure-black shadow, uniform halo size at every distance, full contrast retained into the far distance, haze rendered as clouds, plumes, drifting smoke, or a fog bank, micro-text that glows or blooms, micro-text carrying readable words in any language, micro-text laid over the subject or a reflective surface, crisp vector-sharp overlay type, any large readable headline set into the image, boxes or frames marking the title region, placeholder lettering under `reserve`, a region lightened or vignetted to advertise itself, glowing or neon-tube titles, titles with outer glow or bloom, title reflections in wet ground, gradient or two-colour title fills, rounded or humanist title letterforms, script or handwritten titles, CJK characters in the title, titles longer than three words, three or more title lines, and chromatic offset applied to more than one edge.
 
 ## Output Format 输出格式
 
@@ -483,6 +507,9 @@ Before returning, verify:
 - Does the counter-field occupy roughly 25%-35%, and stay darker and lower in contrast than the emitters?
 - Is the counter-field split roughly 50-70% onto named physical surfaces and 30-50% into sky and fog, with neither at zero?
 - Does at least one counter-field carrier sit low in the frame, so the colour reaches the ground?
+- If a counter-field anchor is used: is it one or two thin lines under 3%, low in the frame, following a real architectural edge?
+- If a counter-field anchor is used: does its reflection actually carry the cool hue onto the wet ground?
+- Is the anchor dimmer than every Layer 1 emitter, and is the rest of the counter-field still non-emissive?
 - At thumbnail scale, is the counter-field still identifiable as a specific hue rather than neutral grey?
 - Is every truthful off-hue point visibly different from **both** halves of the complementary pair, not just the emitted one?
 - Is there at least one place, preferably the wet ground, where the two families visibly mix instead of meeting at a hard edge?
