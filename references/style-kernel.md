@@ -1,113 +1,133 @@
 # Style Kernel
 
-Use this reference to make source-led decisions. Do not copy every line into the generation prompt.
+Use this reference to make scene-specific decisions. Do not paste every line into the generation prompt.
 
 ## Contents
 
-- Identity and stable reference traits
+- Identity sentence and stable signature
 - Color architecture and physical carriers
-- Darkness, air, weather, and moisture
-- People, objects, scale, and drift guards
-- Visual acceptance
+- Air, moisture, and composition engines
+- Reconstruction limits and reflection engine
+- Failure directions and visual acceptance
 
-## Identity
+## Identity sentence
 
-Create a real night or low-light photograph dominated by deep, structured darkness and a small number of practical lights. Let one source-led color family organize the frame, then use a restrained counter-temperature accent where the existing scene can physically carry it. Let real air, precipitation, glass, water, or damp surfaces connect the colors without turning the image into a generic cyberpunk set.
+**A concentrated artificial light burns inside a broad cold atmosphere; moisture makes the air visible, and a wet surface stirs the two colors together. A short neon phrase belongs to the place.**
 
-## What the references actually share
+The output is a photographic reconstruction of the source location, not a faithful retouch and not a new science-fiction location.
 
-Keep these invariants:
+## Stable signature
 
-- Preserve believable streets, interiors, vehicles, buildings, signs, and materials.
-- Preserve the source hierarchy. When the source is environment-led, keep the environment ahead of any person or added graphic; when a person or object already leads, keep that subject primary.
-- Use a real existing anchor: a pedestrian, vehicle, object, facade, sign, or light.
-- Keep large dark fields while retaining structure and material around the anchor.
-- Use weather or moisture specifically: rain, snow, puddles, droplets, humid air, or no precipitation according to the source.
-- Use perspective, leading lines, foreground texture, depth, and selective reflection instead of a fixed composition template.
-- Keep the image photographic, with local bloom, imperfect exposure, and natural material response.
+Every complete result needs:
 
-Do not treat these as invariants; they vary across the references:
+- a full-bleed 9:16 environment-led composition;
+- two to four recognizable location-identity anchors;
+- broad colored air or unlit environmental material;
+- a smaller family of concentrated practical emitters;
+- deep but structured darkness;
+- visible moisture and at least one physical blend zone;
+- one two-word uppercase English phrase as the default in-scene emitter, unless the user supplies exact wording or opts out;
+- believable ordinary materials and scale.
 
-- exact hue or complementary pair;
-- number of lights;
-- presence of a person;
-- city, street, interior, or close-object scale;
-- reflection coverage;
-- readable signage;
-- portrait ratio or camera viewpoint.
+These may vary: exact pair, rain versus fog, camera height, scene scale, people, phrase position, sign form, reflection coverage, and light count.
 
 ## Color architecture
 
-Choose color from the source, not from a random recipe.
+Choose one relationship per image:
 
-### Default relationship
-
-- Let one dominant family own the most important practical lights or the broad environmental field.
-- Keep the second temperature visibly smaller, dimmer, or less saturated.
-- Retain neutral black, charcoal, gray, off-white, and truthful material color between them.
-- Preserve small real-color exceptions such as traffic signals, vehicle lamps, screens, or brand lighting already present.
-
-### Useful source-led pairings
-
-Use these as relationships, not mandatory swatches:
-
-| Source evidence | Dominant treatment | Restrained response |
+| Emitted family | Ambient counter-field | Good scene fit |
 |---|---|---|
-| warm street lamps, shop light, amber windows | amber or warm white practical light | petrol blue, deep teal, or cool gray in sky, glass, distant air, or unlit material |
-| red or magenta sign/light already leads | red or magenta practical light | muted cyan, blue-green, or cold gray on existing background carriers |
-| cool white or cyan scene already defines the place | cool blue/cyan environmental field | small truthful amber, red, or warm-white practical lights |
-| nearly monochrome source | keep the native dominant family | use only tiny temperature separation; do not force a second field |
+| sodium amber or warm yellow | deep teal-green | harbor, retail exterior, calm water, warm storefront |
+| signal red | cold cyan-blue | street, intersection, residential exterior |
+| warm white | petrol blue | mixed practical lighting, road, architectural exterior |
+| magenta-pink | cool green or blue-green | bar, wet glass, interior night |
 
-At thumbnail size, read one clear family first and the counter-temperature note second. If two saturated halves divide the frame evenly, reduce the secondary family or restore neutral material between them.
+The relationship matters more than the exact hue.
 
-## Physical carriers
+- The **ambient counter-field is broad**: it should occupy sky, haze, distant space, and named unlit materials. It must be visible at thumbnail size.
+- The **emitted family is concentrated and brighter**: signs, lamps, storefronts, windows, traffic lights, or a few plausible added practicals.
+- Keep charcoal, black, gray, and truthful material color between them. Do not make an equal-area two-color split or recolor every object.
+- One or two small truthful off-hue lights may survive, but never become a third field.
+- The phrase uses the emitted family, not the counter-field hue.
 
-Name existing carriers in the prompt. Prefer two or three concrete nouns over an area quota.
+### Give the ambient color a body
 
-- **Air carriers:** night sky, shallow haze, rain curtain, snowfall, distant humid air.
-- **Matte carriers:** unlit facade, concrete, foliage, painted wall, asphalt outside a light pool.
-- **Reflective carriers:** wet paving, puddle, water, glass, polished counter, vehicle body, metal.
-- **Light sources:** existing lamp, window, sign, screen, traffic signal, vehicle lamp.
+Do not leave the counter-field only in airborne haze. Name at least two physical carriers: unlit facade, foliage, wet paving outside lamp pools, water, glass, distant building, metal, or dark interior surface. At least one carrier should route the ambient hue into the lower half.
 
-Keep emitted color attached to a source or its plausible reflection. Keep ambient color on air or material. Never create a new luminous object merely because a color lacks a carrier.
+Do not solve a missing low carrier by inventing a cool LED strip or outlining architecture. Instead, extend the ambient hue through an existing unlit surface, wet material, glass, water, foliage, or distance haze; if none exists, rebuild a plausible wet or matte surface within the source topology.
 
-## Darkness and exposure
+## Air engine
 
-- Preserve broad darkness and negative space.
-- Keep the source anchor and adjacent material readable.
-- Allow small near-black pockets; avoid turning visible sky or a large important object into a flat empty void.
-- Keep bloom local to practical lights. Do not make every window, reflection, or wet edge glow.
-- Avoid global underexposure as a shortcut. Shape darkness selectively.
+The air is scene-appropriate, moisture-bearing, and luminous rather than clinically clean and transparent.
 
-## Air, weather, and moisture
+- No pure-black sky. Let the upper field be darkest and coolest, with more light pollution toward the horizon or practical-light cluster.
+- Lift the deepest black slightly while keeping broad darkness. Preserve low-contrast structure in buildings, trees, counters, boats, and roads.
+- Reduce contrast and saturation detail with distance while retaining the chosen ambient hue.
+- Keep haze as a permeating film, not a discrete smoke plume or opaque fog wall.
+- Use tight bloom near foreground lights and slightly wider, softer halos deeper in the frame.
+- Keep individual windows as irregular midtone rectangles. They give buildings mass; they are not all primary emitters.
 
-- Enhance the source's weather instead of replacing it with a standard rain scene.
-- Use no falling rain in a dry interior or a dry street unless the user explicitly requests weather conversion.
-- Use shallow haze to reduce distant contrast. Keep it transparent enough to preserve geometry.
-- Render precipitation at a density and scale consistent with the source; avoid a uniform overlay.
-- Let only already-wet or plausibly damp surfaces reflect strongly.
-- Break reflections with surface texture, ripples, seams, dry patches, or viewing angle.
+### Scene-appropriate moisture
 
-## People, objects, and scale
+- **Exterior street or residential:** visible rain or humid fog, wet paving, puddles, and broken reflections.
+- **Retail exterior:** mist around the canopy, a wet apron or car park, accumulated water, and warm light diffusing through moisture.
+- **Waterfront:** water and low city haze are sufficient; falling rain is optional.
+- **Interior:** condensation or rain streaks on glass, humid air, wet or polished counter reflections; do not require implausible outdoor rainfall from the ceiling.
 
-- Preserve every meaningful person and object unless the user asks for removal.
-- Keep the source's existing hierarchy. Do not enlarge a person into a hero or erase a crowd to make the frame empty.
-- Preserve ordinary scene scale. Do not add megastructures, underground halls, tunnels, cables, machinery, holograms, or futuristic vehicles.
-- When reframing, crop or extend existing geometry conservatively; never redesign the location.
+Moisture is mandatory as an optical/material relationship; falling rain is not.
 
-## Drift guards
+## Composition engine
 
-Reject the result when any of these is true:
+Rebuild the source into 9:16 using three depth layers:
 
-1. The output looks like a new location with the same topic.
-2. A new slogan, neon sign, person, vehicle, building, or light strip became the anchor.
-3. Rain, mirror wetness, or fog was applied uniformly to an unsupported scene.
-4. Red/cyan or amber/teal became a full-frame two-color wash.
-5. Midtones disappeared and only black plus glowing accents remain.
-6. Lights or windows changed count or position without user instruction.
-7. Materials look painted, rendered, plastic, or synthetically sharpened.
-8. Every batch item converged on the same portrait composition or lonely-night narrative.
+1. **Near field:** wet texture, water, counter, road markings, puddles, boats, foliage, or another leading surface.
+2. **Scene field:** the recognizable buildings, bar, storefront, road bend, or skyline anchors.
+3. **Atmospheric field:** sky, ceiling, glass, fog, distant towers, or deep interior darkness.
+
+Use a large quiet field above or below the scene. Empty space still carries hue, haze, rain, grain, or a gentle gradient; it is not a featureless black void.
+
+Scene tendencies:
+
+- **City/waterfront:** skyline sits low or mid-frame; sky and water create the scale.
+- **Street/intersection:** road or curb lines pull through a wet foreground into a fog-softened middle distance.
+- **Retail exterior:** canopy/store anchors the lower middle; a large sky and reflective apron keep the frame open.
+- **Residential landscape:** tree masses and towers frame a path; a distant sign may become the emitter.
+- **Intimate interior:** foreground counter and ceiling/glass form large dark planes; reduce people to a few silhouettes.
+
+## Reconstruction limits
+
+Preserve location DNA, not incidental inventory.
+
+- Retain the main camera direction, scene scale, and two to four identity anchors.
+- It is acceptable to simplify crowd count, cars, carts, chairs, minor signs, windows, boats, plants, or other clutter.
+- People, when kept, are small silhouettes or environmental scale cues. Do not create a central hero.
+- Added text carriers and practical lights must fit existing architecture and ordinary construction.
+- Do not add towers, tunnels, cables, holograms, flying vehicles, futuristic machinery, fantasy weather, or a different landmark.
+
+## Reflection engine
+
+The blend zone is structural, not decorative.
+
+- Name its surface and the two colors entering it.
+- Align reflections with plausible emitters and viewing angle.
+- Break the reflection with ripples, paving seams, droplets, surface roughness, objects, or dry patches.
+- Prefer long irregular traces and overlapping pools over a perfect vertical mirror.
+- Let the counter-field reach the surface outside warm/red light pools so the lower frame does not collapse to one hue.
+
+## Failure directions
+
+Reject these outcomes:
+
+1. A subtle source-faithful grade with the original aspect ratio.
+2. A dry, clear night with no moisture response or blend zone.
+3. Cool color restricted to sky while the ground and architecture remain single-hued.
+4. A full-frame red/cyan filter with no physical carriers or neutral structure.
+5. Pure-black sky, crushed featureless shadows, or identical halo sizes at every depth.
+6. Dense neon signage, invented technology, a hero character, or a different location.
+7. Uniform mirror-wet surfaces or reflections that do not correspond to a light source.
+8. Missing, floating, illegible, or non-emissive phrase when text is active, or any new phrase when the user opted out.
+9. Painted concept-art texture, plastic 3D materials, synthetic HDR, or over-sharpened game-scene finish.
 
 ## Visual acceptance
 
-At thumbnail size, recognize the same place and source anchor before noticing the style. At full size, trace every strong colored light to a source, read important materials inside the darkness, and see atmosphere as depth rather than decoration.
+At thumbnail size, read: vertical environment, broad cool atmosphere, concentrated warm/red light, wet mixing, and—when active—one short phrase. At full size, recognize the chosen source anchors, trace important glows and reflections to plausible carriers, verify the selected text mode, and see photographic material irregularity.

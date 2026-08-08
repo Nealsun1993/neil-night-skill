@@ -1,42 +1,61 @@
-# Optional Typography
+# In-Scene Neon Phrase
 
-Read this file only when the user explicitly requests new text, text replacement, or reserved layout space. Otherwise add no text and preserve the source's existing signage.
+The phrase is part of the default style, not an optional poster overlay. Omit it only when the user explicitly asks for no text.
 
-## Choose a mode
+## Copy rule
 
-### In-scene sign
+- If the user gives wording, render it verbatim; explicit wording overrides the default two-word rule.
+- Otherwise author **exactly two short English words**, uppercase.
+- Prefer a total of 7–18 letters excluding the space.
+- Use one phrase once. Do not add a subtitle, logo, date, extra slogan, or decorative pseudo-writing. If the user opts out, add no phrase or replacement text.
+- Make the words readable at ordinary viewing size and verify spelling at full size.
 
-Use when the user asks for a short phrase that should exist physically inside the photograph.
+Choose language that feels like a found message about place, time, weather, waiting, closure, or interior state. The desired cadence is terse and slightly uncanny, not a literal business name or generic `NIGHT CITY` label. Examples of cadence only—not fixed defaults—include `HARBOR STATIC`, `NO DEPARTURE`, `STAY LATE`, `LAST AISLE`, `INNER WEATHER`, and `AFTER HOURS`.
 
-- Require exact wording from the user or author no more than three short English words only when the user explicitly delegates the copy.
-- Bind the text to an existing sign, light box, window, wall panel, or other plausible carrier. Do not add a freestanding sign or redesign the architecture.
-- Render the wording verbatim, exactly once, with no extra characters.
-- Keep it subordinate to the source anchor.
-- Use a condensed geometric sans with squared terminals and tight spacing when the user wants a sharp technical tone.
-- Match emission to the existing lighting. Use a tight local bloom for a luminous sign; keep printed text fully unlit.
-- Reflect it only when an existing reflective surface and viewing angle make that plausible.
+Avoid copyrighted slogans, brand imitation, gibberish, CJK glyph generation, sentences, and more than two lines.
 
-If the wording is long, contains CJK, must match a brand typeface, or must remain editable, prefer reserved space instead of generating the title into pixels.
+## Physical carrier
 
-### Reserved space
+Bind the phrase to exactly one plausible object:
 
-Use when the title will be typeset later.
+- facade-mounted outline sign;
+- projecting street sign;
+- canopy fascia;
+- window-interior neon;
+- freestanding light box already plausible for the site;
+- bar-front light box;
+- distant rooftop or upper-facade sign.
 
-- Preserve a naturally quiet existing region without inserting a box, placeholder, gradient patch, vignette, or fake letters.
-- Keep important people, objects, building edges, and light sources out of that region only when the crop can do so without redesigning the scene.
-- State the intended region in the rationale; do not mark it inside the image.
+It must obey the scene perspective and construction. The carrier may be added or adapted from a non-identity part of the source, but it must not float as a graphic overlay.
 
-### Replace existing text
+## Letterform and light
 
-Use when the user asks to change a sign already present.
+- Use condensed or geometric uppercase sans-serif lettering.
+- Prefer monolinear strokes, squared or slightly chamfered terminals, tight tracking, and clean counters.
+- Outline-tube letters or a simple illuminated light box both work; avoid script, rounded bubble type, ornamental serif, or glitch typography.
+- Use the selected emitted family: amber/warm-white, signal red, or magenta-pink.
+- Keep the tube or letter edge legible with a tight bright core and local bloom. Do not bury the words in a huge soft halo.
+- Let nearby haze, glass, wall, counter, water, or wet ground receive the sign's light where physically plausible.
 
-- Change only the requested text.
-- Preserve the carrier, perspective, scale, lighting, typography hierarchy, material, and surrounding scene.
-- Quote the exact replacement and require no extra words.
+The phrase is an important anchor but not a floating headline. Its apparent size may vary with scene scale: large on a waterfront facade, medium on a storefront, small but bright on a distant residential tower.
 
-## Validation
+## Prompt clause
 
-- Verify spelling and wording at full size.
-- Verify that no unrequested text appeared elsewhere.
-- Verify that the text did not become the main subject unless the user asked for that hierarchy.
-- If exact text fails once, switch to reserved space or report the limitation instead of repeatedly rebuilding the whole image.
+Use one unambiguous clause:
+
+```text
+Exact text: render "[TWO WORDS]" once and only once, uppercase and correctly spelled, as [carrier] in [emitted hue]; condensed geometric monolinear lettering with squared terminals, a sharp bright core and tight local bloom; obey the carrier perspective, illuminate nearby moisture/material, and create only physically plausible broken reflection; no other new readable text.
+```
+
+## Validation and correction
+
+At full size verify:
+
+- exactly the requested two words are present and correctly spelled;
+- the phrase appears once;
+- it is attached to a physical carrier and follows perspective;
+- its hue belongs to the emitter family;
+- local air/material response makes it part of the scene;
+- no extra generated pseudo-text competes with it.
+
+If the phrase fails, use the one permitted regeneration to restate the exact wording, carrier, position, and `once and only once`. Keep the successful identity anchors, composition, color relationship, medium, and blend zone unchanged.

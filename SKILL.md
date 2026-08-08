@@ -1,105 +1,124 @@
 ---
 name: neil-monochrome-night-v0-1
-description: "Restyle supplied night or low-light photographs into the Neil Monochrome Night look while preserving the original place, camera, subjects, and objects: deep but readable darkness, one source-led dominant light family, restrained counter-temperature accents, source-supported atmosphere, and photographic materials. Use when the user explicitly names this skill or style, or clearly asks for this distinctive source-faithful night treatment, including optional in-scene typography. Do not use for ordinary exposure correction, denoising, generic color grading, daylight conversion, from-scratch scenes, or generic cyberpunk art."
+description: "Transform a supplied environment-led night or low-light photograph into the Neil Monochrome Night look: a controlled 9:16 scene reconstruction with a broad cyan, teal, or green atmospheric field; concentrated amber, red, or magenta practical emitters; visible moisture and broken reflections; deep readable darkness; and a default two-word uppercase English neon phrase embedded in the place. Preserve recognizable location DNA and photographic materials, but allow reframing, simplification, weather conversion, and limited scene rebuilding. Use when the user explicitly names this skill or clearly asks for this exact stylized night treatment. Do not use for ordinary source-faithful grading, generic cyberpunk art, simple exposure correction, text-free documentary edits, or close portraits and product shots whose subject must remain primary."
 ---
 
 # Neil Monochrome Night
 
-Edit a night photograph in place. Treat it as a lighting, color, and atmosphere edit—not as permission to invent a new scene.
+Create a stylized photographic night scene from a supplied environment photograph. The source is a **spatial and semantic scaffold**, not a fidelity lock. Preserve enough location DNA to recognize the place while rebuilding the frame around the style signature. Do not use this workflow for a close portrait or product shot whose person or object must remain primary.
 
-Read [references/style-kernel.md](references/style-kernel.md) for every task. Read [references/typography.md](references/typography.md) only when the user explicitly asks to add, replace, or reserve space for text.
+Read [references/style-kernel.md](references/style-kernel.md) and [references/typography.md](references/typography.md) for every task.
 
 ## Decision priority
 
 Resolve conflicts in this order:
 
 1. Follow the user's explicit request.
-2. Preserve the source photograph's identity.
-3. Establish the style's light and color hierarchy.
-4. Shape atmosphere and moisture without changing the weather category arbitrarily.
-5. Add optional typography only when requested.
+2. Preserve two to four location-identity anchors from the source.
+3. Establish the 9:16 environment-led composition.
+4. Make the complementary light relationship and atmospheric medium unmistakable.
+5. Create a physical wet blend zone.
+6. Add the short in-scene neon phrase.
+7. Keep ordinary materials and scale photographic.
 
-Never change geometry, remove real content, or invent a prop merely to satisfy a lower-priority style rule.
+Do not sacrifice the style merely to preserve incidental source detail. Do not sacrifice the identity anchors merely to make a generic night fantasy.
 
-## Inspect the target
+## Build a Reconstruction Card
 
-View every local target image before editing it. Build a short internal Scene Card:
+View every local target before editing it. Record a compact internal card:
 
-- **Invariants:** camera position, perspective, main outlines, object positions, and the source's ordinary place identity; include orientation and framing unless the user authorized a crop or reframe.
-- **Requested framing:** record any explicit crop, aspect-ratio, orientation, or extension request; otherwise write `none`.
-- **Existing anchors:** the subject or real light/object that already leads the eye.
-- **Light inventory:** existing lamps, windows, signs, screens, traffic lights, and their truthful colors.
-- **Dark structure:** areas that can remain deep without losing important material or people.
-- **Color carriers:** sky, air, unlit facade, foliage, glass, metal, water, paving, or other existing surfaces.
-- **Moisture and weather:** dry, humid, wet, raining, snowing, foggy, or interior; do not confuse them.
-- **People, vehicles, brands, and text:** record what must remain and what the user explicitly asked to change.
+- **Scene class:** name the source's dominant spatial type in plain language; examples include intimate interior, street, retail exterior, residential landscape, and city/waterfront, but do not force an input into this list.
+- **Identity anchors:** two to four shapes or relationships that make this place recognizable: skyline profile, road bend, storefront canopy, bar geometry, tower pair, harbor edge, distinctive tree line, or similar.
+- **Disposable facts:** crowd count, minor vehicles, clutter, small signs, exact window occupancy, and peripheral objects that may be simplified.
+- **Vertical plan:** what will occupy the upper atmospheric field, middle scene, and lower reflective field after rebuilding to 9:16.
+- **Color pair:** choose one emitted family and its broad ambient counter-field from the kernel.
+- **Medium:** rain, low fog, humid haze, water, condensation, or a scene-appropriate combination.
+- **Blend zone:** the named wet or reflective surface where both color families visibly meet.
+- **Phrase mode:** `default two-word`, `user-supplied exact text`, or `opt-out`. In default mode, author exactly two short uppercase English words.
 
-If the image is not night or low-light, explain that this skill does not apply and stop unless the user explicitly requests a night conversion through a different workflow.
+If the input is daylight, the skill may convert it to night only when the user explicitly requests this style. Preserve the selected identity anchors during the conversion.
 
-## Preserve the photograph
+## Controlled reconstruction
 
-- Keep the source aspect ratio and composition when requested framing is `none`.
-- Treat an explicit crop or reframe request as narrow authorization to change framing—not camera position, perspective, scene geometry, or content. When the user asks for portrait output without naming a ratio, prefer a source-faithful 4:5 crop. Use 9:16 only when explicitly requested or when the source already supports it without rebuilding the scene. If the requested frame cannot retain the anchor and meaningful content, explain the limitation instead of inventing an extension.
-- Preserve people, vehicles, buildings, vegetation, signs, and meaningful clutter. Do not clear the scene to manufacture loneliness.
-- Preserve the source's real anchor. Strengthen it with contrast, color, or reflection instead of replacing it with a new sign, person, or prop.
-- Preserve existing readable text unless the user asks to remove or replace it. Add no new words by default.
-- Preserve the weather category. Enhance existing rain, snow, wetness, or haze; keep a dry scene mostly dry and an interior free of outdoor weather.
+Default to a near-9:16 portrait result; the six accepted references use 1600 x 2848. Treat 9:16 as composition geometry rather than a demand for that exact pixel count. Accept a generated width-to-height ratio within 1% of 9:16. If the tool returns a ratio outside that range, use a scene-aware crop or extension to reach 9:16, or regenerate when cropping would remove an identity anchor. Recompose rather than letterbox.
+
+Allowed by default:
+
+- crop, outpaint, or rebuild peripheral geometry for the vertical frame;
+- enlarge sky, ceiling, glass, water, or wet foreground into a quiet atmospheric field;
+- introduce rain, fog, haze, condensation, puddles, or wetness appropriate to the scene;
+- simplify clutter, reduce a crowd to a few silhouettes, remove non-anchor people or vehicles, and reorganize minor objects;
+- add a plausible sign, light box, window sign, facade sign, or other physical carrier for the phrase;
+- adjust nonessential windows and practical lights to support depth and the chosen pair.
+
+Still preserve:
+
+- the source's scene class and ordinary scale;
+- the selected identity anchors and their main spatial relationship;
+- the camera direction and recognizable perspective logic, even when the framing is rebuilt;
+- believable architecture, vegetation, road, water, glass, metal, and skin or clothing where visible.
+
+Never replace the place with a different city, invent megastructures or futuristic vehicles, turn a person into the hero, or fill the frame with unrelated neon signage.
 
 ## Build the style
 
-Use the source-led rules in the style kernel. Compile only applicable instructions.
+Apply the first five relationships on every task. Apply the sixth by default unless the user explicitly supplies different wording or opts out of text:
 
-1. Choose one dominant light or environmental color from an important existing emitter or surface. Do not pick a palette randomly.
-2. Keep neutral black, charcoal, gray, and natural material color available. Do not wash the whole frame with two saturated colors.
-3. Use a restrained counter-temperature color only where the source provides a credible carrier: existing sky or haze, unlit material, wet ground, glass, water, or a truthful existing light.
-4. Make every bright colored patch traceable to an existing lamp, window, sign, screen, or reflection. Never invent a luminous strip, colored window field, or floating glow solely to carry the palette.
-5. Keep broad darkness, but retain readable structure around the source anchor. Let only local highlights bloom.
-6. Add a thin atmospheric film when appropriate. Use haze to soften distance, not to create smoke banks, opaque fog walls, or a uniform cinematic filter.
-7. Let existing moisture mix colors through broken reflections. If no reflective surface exists, use air and matte materials; do not wet the scene just to create a blend zone.
-8. Keep real lens response, imperfect exposure, material grain, and ordinary architecture. Avoid concept-art polish and futuristic set dressing.
+1. **Environment-led vertical frame:** large atmospheric or dark negative space, clear depth, and no poster border or letterboxing.
+2. **Complementary opposition:** a broad cool environmental field against smaller, brighter practical emitters. The two families must read at thumbnail size.
+3. **Dirty luminous air:** the sky is colored rather than black; distance loses contrast; haze or precipitation catches light; bloom widens slightly with depth.
+4. **Moisture carrier:** water, rain, wet paving, puddles, condensation, rain-streaked glass, or a glossy wet counter must be visibly present.
+5. **Broken blend zone:** both color families meet on a real surface, interrupted by ripples, seams, droplets, texture, or dry patches rather than mirrored perfectly.
+6. **In-scene phrase:** in default mode, one readable two-word uppercase English neon phrase is physically attached to the place and participates in the light and reflection. In user-supplied mode, use the exact wording instead. In opt-out mode, add no new text.
 
-## Compile a compact edit prompt
+The image must remain a photograph: ordinary materials, restrained local bloom, imperfect exposure, soft atmospheric depth, and small irregularities. Avoid using the label `cyberpunk` in the generation prompt; describe the observable light, air, material, and typography instead.
 
-Use short labeled lines and source-specific nouns. Prefer the shortest prompt that names every invariant, carrier, and requested change.
+## Compile a compact reconstruction prompt
+
+Use source-specific nouns and the following order. State the style relationships positively before the avoid list.
 
 ```text
-Use case: lighting-weather and restrained style edit
-Input images: Image 1 is the sole edit target and sole scene source
-Primary request: apply the Neil Monochrome Night look without redesigning the scene
-Source invariants: [camera, geometry, objects, people, real text, anchor; original framing when no reframe was requested]
-Requested framing: [none, or the exact authorized crop/reframe]
-Lighting and color: [dominant source-led family, restrained counter-temperature accents, named existing carriers]
-Atmosphere and materials: [source-supported moisture/weather, distance behavior, photographic textures]
-Optional text: [include only when explicitly requested]
-Constraints: change only lighting, color, atmosphere, explicitly requested text, and any explicitly authorized framing; keep all other source invariants; add no new objects, people, signs, logos, or architecture
-Avoid: uniform color wash, invented neon, synthetic fog wall, crushed midtones, HDR/3D/concept-art rendering
+Use case: controlled photographic night-scene reconstruction
+Input: Image 1 is the sole spatial and semantic scaffold, not a pixel-fidelity lock
+Primary request: rebuild Image 1 into the Neil Monochrome Night look in a full-bleed 9:16 portrait frame
+Must retain: [scene class, camera direction, two to four identity anchors and their spatial relationship]
+Vertical composition: [upper atmospheric field, middle scene, lower reflective field; named leading lines and negative space]
+Allowed reconstruction: simplify [disposable facts]; introduce [medium and wet surfaces]; add one plausible physical text carrier; rebuild only peripheral or non-identity geometry needed for 9:16
+Light architecture: [emitted family] from [specific practical sources] against a broad [ambient counter-field] across [sky/air plus named material carriers]; keep dark neutral structure between them
+Air and depth: colored non-black sky, dirty humid film, reduced distant contrast, depth-scaled local halos, [rain/fog/condensation behavior]
+Blend zone: [named wet surface] mixes both color families in broken, physically plausible reflections
+Exact text: [default: render "TWO WORDS" once, uppercase; user-supplied: render the exact supplied wording once; opt-out: add no new text]; when active, place it on [physical carrier] in [emitted hue], with sharp condensed lettering and tight local bloom; light nearby air/material and reflect only where plausible
+Photographic finish: believable ordinary materials and scale, deep but readable shadows, natural lens response, slight grain, no illustration or 3D sheen
+Avoid: source-faithful-only color grade, dry clear air, black empty sky, weak color opposition, floating overlay title, long or garbled text, dense neon clutter, hero character, sci-fi props, new landmark, perfect mirror reflection, global HDR glow
 ```
 
-Do not compile percentage quotas, random variation axes, long compatibility tables, or a large generic negative list. Express visual relationships directly: dominant versus subordinate, bright versus dark, near versus far, existing versus invented.
+Do not ask the model to preserve every object, every person, exact signage, or the original aspect ratio. Those instructions suppress the intended reconstruction.
 
 ## Generate
 
-- Use the available image-generation/editing tool in edit mode.
-- Label the supplied photograph as the sole edit target. Do not add bundled style images as generation inputs.
-- For local targets, inspect them first and pass the local target through the supported reference-image path. For conversation-only attachments, include only the minimum recent images needed to identify every target.
-- Process multiple targets one at a time. Build a fresh Scene Card and palette for each image; never reuse a recipe merely to make a batch look uniform.
-- Save or copy outputs to the user's requested destination. Do not overwrite a source image.
+- Use the available image-generation tool in edit mode with the target photograph as the only reference image.
+- Process multiple targets one at a time and build a fresh Reconstruction Card for each.
+- Vary the scene-specific phrase, color pair, medium, carrier, and composition while keeping the six style relationships stable.
+- Do not overwrite a source file.
 
 ## Validate and correct
 
-Inspect the result at full size and thumbnail size. Require all of these:
+Inspect at thumbnail and full size. Accept only when all gates pass:
 
-- **Same photograph:** the location, camera, geometry, objects, people, and existing anchor remain immediately recognizable.
-- **Source-led light:** every strong colored highlight has a plausible source already present in the photograph.
-- **Clear hierarchy:** one dominant family leads; counter-temperature color remains restrained; neutral darks survive.
-- **Specific atmosphere:** moisture and weather match the source category; air has depth without becoming a fog or rain template.
-- **Readable darkness:** the frame stays dark while important midtones and material texture remain legible.
-- **Photographic result:** no invented cyberpunk props, generic English neon slogan, concept-art architecture, 3D sheen, or synthetic HDR finish.
+- **Recognizable DNA:** the scene class and selected identity anchors still identify the source place.
+- **Vertical rebuild:** the result is a deliberate near-9:16 composition within 1% of the 9:16 ratio, with atmospheric negative space—not the original frame padded or lightly cropped.
+- **Color opposition:** a large cool ambient field and smaller bright emitter family are both unmistakable; neither collapsed to gray or a single wash.
+- **Visible medium:** moisture changes air or material response; falling rain itself is not mandatory.
+- **Physical mixing:** a named wet surface visibly blends both families in broken reflections.
+- **Text object:** in default mode, exactly one readable two-word uppercase English phrase is embedded in perspective and emits light; in user-supplied mode, the exact requested wording appears once; in opt-out mode, no new text appears.
+- **Photographic world:** ordinary scene scale and material behavior survive; no generic futuristic set dressing.
 
-If any item fails, regenerate at most once. Correct the highest-priority failure only, repeat every source invariant, and say to keep all other successful changes. Fix fidelity before color, color before atmosphere, and atmosphere before optional typography.
+Reject a result that merely looks like a restrained night grade, preserves a non-portrait source ratio, remains dry and clear, omits the phrase when text is active, lacks a lower-frame route for the ambient color, or replaces the place with unrelated spectacle.
+
+If correction is needed, regenerate at most once. Fix the largest style collapse first—usually composition, counter-field, medium/blend, or typography—while restating the identity anchors. Do not revert to source-fidelity instructions as the correction strategy.
 
 ## Return
 
-Return the final image and a brief Chinese rationale naming the dominant color, the restrained counter-temperature accent, the existing carriers, and the source elements preserved. Include the compiled prompt only when the user asks.
+Return the final image and a short Chinese note naming the preserved identity anchors, the chosen complementary pair, the moisture/blend carrier, and the phrase. Include the full compiled prompt only when the user asks.
 
-If image editing is unavailable, return the compiled prompt and Scene Card instead.
+If image editing is unavailable, return the Reconstruction Card and compiled prompt instead.
