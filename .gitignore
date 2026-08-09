@@ -1,2 +1,5 @@
 # 工作区
 .DS_Store
+
+# 本地研发与诊断资料，不进入公开仓库
+internal-notes/

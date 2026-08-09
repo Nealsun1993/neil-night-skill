@@ -4,6 +4,19 @@
 
 把普通的夜景或低光环境照片，重构为具有工业雾霾、城市光污染与补色冲突的 9:16 竖幅夜景。它不是一层赛博朋克滤镜：skill 会先识别原图的地点特征和空间关系，再重新组织构图、光源、空气与地面，让结果保留原场景的辨识度，同时获得完整的视觉叙事。
 
+## 效果对比
+
+上半部分是原始手机夜景，下半部分是 Skill 重构结果。四组案例覆盖建筑、社区步道、城市水岸与商业空间。
+
+<p align="center">
+  <img src="examples/01-hotel-before-after.jpg" width="48%" alt="建筑夜景重构前后对比">
+  <img src="examples/02-walkway-before-after.jpg" width="48%" alt="社区步道夜景重构前后对比">
+</p>
+<p align="center">
+  <img src="examples/03-harbor-before-after.jpg" width="48%" alt="城市水岸夜景重构前后对比">
+  <img src="examples/04-supermarket-before-after.jpg" width="48%" alt="商业空间夜景重构前后对比">
+</p>
+
 ## 特点
 
 - **保留地点 DNA**：锁定建筑轮廓、道路走向、店面结构、树线等 2–4 个关键锚点。
@@ -57,12 +70,13 @@ neil-night-skill/
 ├── references/
 │   ├── style-kernel.md            # 风格关系、光色结构与失败方向
 │   └── typography.md              # 场景内文字规则
-├── 交接-实现路径与判断路径.md       # 设计与演进记录
-├── 诊断表-*.md                     # 历史测试和编译链路诊断
-└── 风格提炼卡-v0.md                # 早期风格提炼记录
+├── examples/
+│   └── *-before-after.jpg          # 公开效果对比图
+├── LICENSE                         # MIT 许可证
+└── README.md                       # 安装、使用与案例说明
 ```
 
-Codex 执行时以 `SKILL.md` 和 `references/` 为主要运行材料；其余中文文档用于公开设计过程和历史诊断。
+Codex 执行时以 `SKILL.md` 和 `references/` 为主要运行材料；`examples/` 只用于展示，不参与运行。
 
 ## 限制
 
