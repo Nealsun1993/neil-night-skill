@@ -20,7 +20,7 @@
 将仓库克隆到 Codex 的 skills 目录：
 
 ```bash
-git clone https://github.com/neals19931020-cpu/neil-night-skill.git \
+git clone https://github.com/Nealsun1993/neil-night-skill.git \
   ~/.codex/skills/neil-monochrome-night-v0-1
 ```
 
@@ -74,4 +74,4 @@ Codex 执行时以 `SKILL.md` 和 `references/` 为主要运行材料；其余�
 
 ## License
 
-[MIT](LICENSE) © 2026 neals19931020-cpu
+[MIT](LICENSE) © 2026 Nealsun1993
